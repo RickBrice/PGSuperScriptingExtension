@@ -183,12 +183,12 @@ Float64 CPyBridge::GetSegmentEndBearingOffset(const CSegmentKey& segmentKey) con
 
 Float64 CPyBridge::GetSegmentStartSupportWidth(const CSegmentKey& segmentKey) const
 {
-   return m_pBridge.lock()->GetSegmentStartSupportWidth(segmentKey);
+   return m_pBridge.lock()->GetSegmentStartSupportLength(segmentKey);
 }
 
 Float64 CPyBridge::GetSegmentEndSupportWidth(const CSegmentKey& segmentKey) const
 {
-   return m_pBridge.lock()->GetSegmentEndSupportWidth(segmentKey);
+   return m_pBridge.lock()->GetSegmentEndSupportLength(segmentKey);
 }
 
 bool CPyBridge::ModelCantilever(const CSegmentKey& segmentKey, pgsTypes::MemberEndType endType) const

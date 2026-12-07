@@ -6,7 +6,7 @@
 class CPyGirderModelView : public CPyViewControllerBase
 {
 public:
-   void Init(IGirderModelViewController* pViewController);
+   void Init(const std::shared_ptr<IGirderModelViewController>& pViewController);
 
    bool GetSyncWithBridgeModelView() const;
    void SetSyncWithBridgeModelView(bool bSync);
@@ -40,6 +40,6 @@ public:
    bool GetSchematic() const;
 
 private:
-   CComPtr<IGirderModelViewController> m_pMyViewController;
+   std::shared_ptr<IGirderModelViewController> m_pMyViewController;
 };
 

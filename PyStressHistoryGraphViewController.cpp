@@ -7,7 +7,7 @@
 static char THIS_FILE[] = __FILE__;
 #endif
 
-void CPyStressHistoryGraphViewController::Init(IStressHistoryGraphViewController* pViewController)
+void CPyStressHistoryGraphViewController::Init(const std::shared_ptr<IStressHistoryGraphViewController>& pViewController)
 {
    m_pMyViewController = pViewController;
    CPyViewControllerBase::Init(pViewController);

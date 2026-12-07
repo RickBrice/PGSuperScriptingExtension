@@ -30,8 +30,7 @@ void CPyViews::Reset()
 
 CPyBridgeModelView CPyViews::CreateBridgeModelView()
 {
-   CComPtr<IBridgeModelViewController> controller;
-   m_pViews.lock()->CreateBridgeModelView(&controller);
+   auto controller = m_pViews.lock()->CreateBridgeModelView();
 
    GET_IFACE2(GetBroker(),ISelection, pSelection);
    CPyBridgeModelView view;
@@ -41,8 +40,7 @@ CPyBridgeModelView CPyViews::CreateBridgeModelView()
 
 CPyGirderModelView CPyViews::CreateGirderView()
 {
-   CComPtr<IGirderModelViewController> controller;
-   m_pViews.lock()->CreateGirderView(CGirderKey(ALL_GROUPS, 0), &controller);
+   auto controller = m_pViews.lock()->CreateGirderView(CGirderKey(ALL_GROUPS, 0));
 
    CPyGirderModelView view;
    view.Init(controller);
@@ -51,8 +49,7 @@ CPyGirderModelView CPyViews::CreateGirderView()
 
 CPyLoadsView CPyViews::CreateLoadsView()
 {
-   CComPtr<ILoadsViewController> controller;
-   m_pViews.lock()->CreateLoadsView(&controller);
+   auto controller = m_pViews.lock()->CreateLoadsView();
 
    CPyLoadsView view;
    view.Init(controller);
@@ -72,8 +69,7 @@ void CPyViews::CreateGraphView(IndexType idx)
 CPyViewControllerBase* CPyViews::CreateGraphViewByName(LPCSTR strName)
 {
    USES_CONVERSION;
-   CComPtr<IEAFViewController> controller;
-   m_pViews.lock()->CreateGraphView(A2T(strName), &controller);
+   auto controller = m_pViews.lock()->CreateGraphView(A2T(strName));
 
    return CreateGraphContollerWrapper(controller);
 }
@@ -83,16 +79,16 @@ void CPyViews::CreateReport(IndexType idx,bool bPrompt)
    m_pViews.lock()->CreateReportView(idx, bPrompt);
 }
 
-CPyViewControllerBase* CPyViews::CreateGraphContollerWrapper(IEAFViewController* pController) const
+CPyViewControllerBase* CPyViews::CreateGraphContollerWrapper(const std::shared_ptr<IEAFViewController>& pController) const
 {
-   CComQIPtr<IStabilityGraphViewController> stabilityGraphController(pController);
-   CComQIPtr<IEffectivePrestressGraphViewController> effectivePrestressGraphController(pController);
-   CComQIPtr<IConcretePropertiesGraphViewController> concretePropertiesController(pController);
-   CComQIPtr<IDeflectionHistoryGraphViewController> deflectionHistoryController(pController);
-   CComQIPtr<IStressHistoryGraphViewController> stressHistoryController(pController);
-   CComQIPtr<IAnalysisResultsGraphViewController> analysisResultsController(pController);
-   CComQIPtr<ISegmentAnalysisResultsGraphViewController> segmentAnalysisResultsController(pController);
-   CComQIPtr<IGirderPropertiesGraphViewController> girderPropertiesController(pController);
+   auto stabilityGraphController = std::dynamic_pointer_cast<IStabilityGraphViewController>(pController);
+   auto effectivePrestressGraphController = std::dynamic_pointer_cast<IEffectivePrestressGraphViewController>(pController);
+   auto concretePropertiesController = std::dynamic_pointer_cast<IConcretePropertiesGraphViewController>(pController);
+   auto deflectionHistoryController = std::dynamic_pointer_cast<IDeflectionHistoryGraphViewController>(pController);
+   auto stressHistoryController = std::dynamic_pointer_cast<IStressHistoryGraphViewController>(pController);
+   auto analysisResultsController = std::dynamic_pointer_cast<IAnalysisResultsGraphViewController>(pController);
+   auto segmentAnalysisResultsController = std::dynamic_pointer_cast<ISegmentAnalysisResultsGraphViewController>(pController);
+   auto girderPropertiesController = std::dynamic_pointer_cast<IGirderPropertiesGraphViewController>(pController);
 
    if (stabilityGraphController)
    {

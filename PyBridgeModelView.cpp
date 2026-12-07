@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "PyBridgeModelView.h"
 
-void CPyBridgeModelView::Init(IBridgeModelViewController* pViewController,std::weak_ptr<ISelection> pSelection)
+void CPyBridgeModelView::Init(const std::shared_ptr<IBridgeModelViewController>& pViewController,std::weak_ptr<ISelection> pSelection)
 {
    m_pViewController = pViewController;
    m_pSelection = pSelection;

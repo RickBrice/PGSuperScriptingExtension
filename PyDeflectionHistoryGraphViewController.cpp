@@ -7,7 +7,7 @@
 static char THIS_FILE[] = __FILE__;
 #endif
 
-void CPyDeflectionHistoryGraphViewController::Init(IDeflectionHistoryGraphViewController* pViewController)
+void CPyDeflectionHistoryGraphViewController::Init(const std::shared_ptr<IDeflectionHistoryGraphViewController>& pViewController)
 {
    m_pMyViewController = pViewController;
    CPyViewControllerBase::Init(pViewController);

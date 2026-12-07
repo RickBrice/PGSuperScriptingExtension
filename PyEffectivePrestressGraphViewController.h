@@ -9,7 +9,7 @@
 class CPyEffectivePrestressGraphViewController : public CPyViewControllerBase
 {
 public:
-   void Init(IEffectivePrestressGraphViewController* pViewController);
+   void Init(const std::shared_ptr<IEffectivePrestressGraphViewController>& pViewController);
 
    IntervalIndexType GetMinimumInterval() const;
    IntervalIndexType GetMaximumInterval() const;
@@ -42,6 +42,6 @@ public:
    static CPyEffectivePrestressGraphViewController* GetGraphController(CPyViewControllerBase* pController);
 
 private:
-   CComPtr<IEffectivePrestressGraphViewController> m_pMyViewController;
+   std::shared_ptr<IEffectivePrestressGraphViewController> m_pMyViewController;
 };
 

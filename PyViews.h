@@ -26,5 +26,5 @@ private:
    inline std::shared_ptr<WBFL::EAF::Broker> GetBroker() { return m_pBroker.lock(); }
    std::weak_ptr<IViews> m_pViews;
 
-   CPyViewControllerBase* CreateGraphContollerWrapper(IEAFViewController* pController) const;
+   CPyViewControllerBase* CreateGraphContollerWrapper(const std::shared_ptr<IEAFViewController>& pController) const;
 };

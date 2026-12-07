@@ -6,7 +6,7 @@
 class CPyLoadsView : public CPyViewControllerBase
 {
 public:
-   void Init(ILoadsViewController* pViewController);
+   void Init(const std::shared_ptr<ILoadsViewController>& pViewController);
 
    void SortBy(ILoadsViewController::Field field, ILoadsViewController::Direction direction);
    IndexType GetLoadCount() const;
@@ -14,6 +14,6 @@ public:
    void DeleteLoad(IndexType idx);
 
 private:
-   CComPtr<ILoadsViewController> m_pViewController;
+   std::shared_ptr<ILoadsViewController> m_pViewController;
 };
 

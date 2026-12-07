@@ -7,7 +7,7 @@
 static char THIS_FILE[] = __FILE__;
 #endif
 
-void CPyGirderPropertiesGraphViewController::Init(IGirderPropertiesGraphViewController* pViewController)
+void CPyGirderPropertiesGraphViewController::Init(const std::shared_ptr<IGirderPropertiesGraphViewController>& pViewController)
 {
    m_pMyViewController = pViewController;
    CPyViewControllerBase::Init(pViewController);

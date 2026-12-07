@@ -7,7 +7,7 @@
 class CPySegmentAnalysisResultsGraphViewController : public CPyViewControllerBase
 {
 public:
-   void Init(ISegmentAnalysisResultsGraphViewController* pViewController);
+   void Init(const std::shared_ptr<ISegmentAnalysisResultsGraphViewController>& pViewController);
 
    void SetGraphMode(ISegmentAnalysisResultsGraphViewController::GraphMode mode);
    ISegmentAnalysisResultsGraphViewController::GraphMode GetGraphMode() const;
@@ -53,6 +53,6 @@ public:
    static CPySegmentAnalysisResultsGraphViewController* GetGraphController(CPyViewControllerBase* pController);
 
 private:
-   CComPtr<ISegmentAnalysisResultsGraphViewController> m_pMyViewController;
+   std::shared_ptr<ISegmentAnalysisResultsGraphViewController> m_pMyViewController;
 };
 

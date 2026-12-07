@@ -7,7 +7,7 @@
 class CPyGirderPropertiesGraphViewController : public CPyViewControllerBase
 {
 public:
-   void Init(IGirderPropertiesGraphViewController* pViewController);
+   void Init(const std::shared_ptr<IGirderPropertiesGraphViewController>& pViewController);
 
    void SetPropertyType(CGirderPropertiesGraphBuilder::PropertyType propertyType);
    CGirderPropertiesGraphBuilder::PropertyType GetPropertyType() const;
@@ -33,6 +33,6 @@ public:
    static CPyGirderPropertiesGraphViewController* GetGraphController(CPyViewControllerBase* pController);
 
 private:
-   CComPtr<IGirderPropertiesGraphViewController> m_pMyViewController;
+   std::shared_ptr<IGirderPropertiesGraphViewController> m_pMyViewController;
 };
 

@@ -7,7 +7,7 @@
 static char THIS_FILE[] = __FILE__;
 #endif
 
-void CPyStabilityGraphViewController::Init(IStabilityGraphViewController* pViewController)
+void CPyStabilityGraphViewController::Init(const std::shared_ptr<IStabilityGraphViewController>& pViewController)
 {
    m_pMyViewController = pViewController;
    CPyViewControllerBase::Init(pViewController);

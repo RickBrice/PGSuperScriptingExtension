@@ -7,7 +7,7 @@
 class CPyConcretePropertiesGraphViewController : public CPyViewControllerBase
 {
 public:
-   void Init(IConcretePropertiesGraphViewController* pViewController);
+   void Init(const std::shared_ptr<IConcretePropertiesGraphViewController>& pViewController);
 
    void SetGraphType(IConcretePropertiesGraphViewController::GraphType type);
    IConcretePropertiesGraphViewController::GraphType GetGraphType() const;
@@ -27,7 +27,7 @@ public:
    static CPyConcretePropertiesGraphViewController* GetGraphController(CPyViewControllerBase* pController);
 
 private:
-   CComPtr<IConcretePropertiesGraphViewController> m_pMyViewController;
+   std::shared_ptr<IConcretePropertiesGraphViewController> m_pMyViewController;
 };
 
 

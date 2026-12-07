@@ -7,7 +7,7 @@
 static char THIS_FILE[] = __FILE__;
 #endif
 
-void CPyGirderModelView::Init(IGirderModelViewController* pViewController)
+void CPyGirderModelView::Init(const std::shared_ptr<IGirderModelViewController>& pViewController)
 {
    m_pMyViewController = pViewController;
    CPyViewControllerBase::Init(pViewController);

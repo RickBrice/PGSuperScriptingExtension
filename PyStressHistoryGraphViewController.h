@@ -7,7 +7,7 @@
 class CPyStressHistoryGraphViewController : public CPyViewControllerBase
 {
 public:
-   void Init(IStressHistoryGraphViewController* pViewController);
+   void Init(const std::shared_ptr<IStressHistoryGraphViewController>& pViewController);
 
    void SelectLocation(const pgsPointOfInterest& poi);
    const pgsPointOfInterest& GetLocation() const;
@@ -24,6 +24,6 @@ public:
    static CPyStressHistoryGraphViewController* GetGraphController(CPyViewControllerBase* pController);
 
 private:
-   CComPtr<IStressHistoryGraphViewController> m_pMyViewController;
+   std::shared_ptr<IStressHistoryGraphViewController> m_pMyViewController;
 };
 

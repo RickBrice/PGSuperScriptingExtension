@@ -7,7 +7,7 @@
 static char THIS_FILE[] = __FILE__;
 #endif
 
-void CPyEffectivePrestressGraphViewController::Init(IEffectivePrestressGraphViewController* pViewController)
+void CPyEffectivePrestressGraphViewController::Init(const std::shared_ptr<IEffectivePrestressGraphViewController>& pViewController)
 {
    m_pMyViewController = pViewController;
    CPyViewControllerBase::Init(pViewController);

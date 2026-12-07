@@ -7,7 +7,7 @@
 static char THIS_FILE[] = __FILE__;
 #endif
 
-void CPyViewControllerBase::Init(IEAFViewController* pViewController)
+void CPyViewControllerBase::Init(const std::shared_ptr<IEAFViewController>& pViewController)
 {
    m_pViewController = pViewController;
 }

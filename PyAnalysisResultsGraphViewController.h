@@ -7,7 +7,7 @@
 class CPyAnalysisResultsGraphViewController : public CPyViewControllerBase
 {
 public:
-   void Init(IAnalysisResultsGraphViewController* pViewController);
+   void Init(const std::shared_ptr<IAnalysisResultsGraphViewController>& pViewController);
 
    void SetGraphMode(IAnalysisResultsGraphViewController::GraphMode mode);
    IAnalysisResultsGraphViewController::GraphMode GetGraphMode() const;
@@ -60,6 +60,6 @@ public:
    static CPyAnalysisResultsGraphViewController* GetGraphController(CPyViewControllerBase* pController);
 
 private:
-   CComPtr<IAnalysisResultsGraphViewController> m_pMyViewController;
+   std::shared_ptr<IAnalysisResultsGraphViewController> m_pMyViewController;
 };
 

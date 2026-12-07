@@ -7,7 +7,7 @@
 class CPyBridgeModelView : public CPyViewControllerBase
 {
 public:
-   void Init(IBridgeModelViewController* pViewController,std::weak_ptr<ISelection> pSelection);
+   void Init(const std::shared_ptr<IBridgeModelViewController>& pViewController,std::weak_ptr<ISelection> pSelection);
 
    void GetGroupRange(GroupIndexType* pStartGroupIdx, GroupIndexType* pEndGroupIdx) const;
    void SetGroupRange(GroupIndexType startGroupIdx, GroupIndexType endGroupIdx);
@@ -50,7 +50,7 @@ public:
    void SelectRailingSystem(pgsTypes::TrafficBarrierOrientation orientation);
 
 private:
-   CComPtr<IBridgeModelViewController> m_pViewController;
+   std::shared_ptr<IBridgeModelViewController> m_pViewController;
    std::weak_ptr<ISelection> m_pSelection;
 };
 

@@ -7,7 +7,7 @@
 static char THIS_FILE[] = __FILE__;
 #endif
 
-void CPySegmentAnalysisResultsGraphViewController::Init(ISegmentAnalysisResultsGraphViewController* pViewController)
+void CPySegmentAnalysisResultsGraphViewController::Init(const std::shared_ptr<ISegmentAnalysisResultsGraphViewController>& pViewController)
 {
    m_pMyViewController = pViewController;
    CPyViewControllerBase::Init(pViewController);

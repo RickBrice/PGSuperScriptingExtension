@@ -5,7 +5,7 @@
 class CPyViewControllerBase
 {
 public:
-   void Init(IEAFViewController* pViewController);
+   void Init(const std::shared_ptr<IEAFViewController>& pViewController);
 
    void Close();
    bool IsOpen() const;
@@ -15,6 +15,6 @@ public:
    void Restore();
 
 private:
-   CComPtr<IEAFViewController> m_pViewController;
+   std::shared_ptr<IEAFViewController> m_pViewController;
 };
 

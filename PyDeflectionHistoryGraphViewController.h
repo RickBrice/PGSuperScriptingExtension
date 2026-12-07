@@ -7,7 +7,7 @@
 class CPyDeflectionHistoryGraphViewController : public CPyViewControllerBase
 {
 public:
-   void Init(IDeflectionHistoryGraphViewController* pViewController);
+   void Init(const std::shared_ptr<IDeflectionHistoryGraphViewController>& pViewController);
 
    void SelectLocation(const pgsPointOfInterest& poi);
    const pgsPointOfInterest& GetLocation() const;
@@ -27,6 +27,6 @@ public:
    static CPyDeflectionHistoryGraphViewController* GetGraphController(CPyViewControllerBase* pController);
 
 private:
-   CComPtr<IDeflectionHistoryGraphViewController> m_pMyViewController;
+   std::shared_ptr<IDeflectionHistoryGraphViewController> m_pMyViewController;
 };
 

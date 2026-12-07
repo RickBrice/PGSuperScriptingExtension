@@ -7,7 +7,7 @@
 static char THIS_FILE[] = __FILE__;
 #endif
 
-void CPyLoadsView::Init(ILoadsViewController* pViewController)
+void CPyLoadsView::Init(const std::shared_ptr<ILoadsViewController>& pViewController)
 {
    m_pViewController = pViewController;
    CPyViewControllerBase::Init(pViewController);

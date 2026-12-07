@@ -7,7 +7,7 @@
 class CPyStabilityGraphViewController : public CPyViewControllerBase
 {
 public:
-   void Init(IStabilityGraphViewController* pViewController);
+   void Init(const std::shared_ptr<IStabilityGraphViewController>& pViewController);
 
    const CSegmentKey& GetSegment() const;
    void SelectSegment(const CSegmentKey& segmentKey);
@@ -21,6 +21,6 @@ public:
    static CPyStabilityGraphViewController* GetGraphController(CPyViewControllerBase* pController);
 
 private:
-   CComPtr<IStabilityGraphViewController> m_pMyViewController;
+   std::shared_ptr<IStabilityGraphViewController> m_pMyViewController;
 };
 

@@ -20,7 +20,7 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <UseOfMfc>Dynamic</UseOfMfc>
     <UseOfAtl>Dynamic</UseOfAtl>
     <CharacterSet>Unicode</CharacterSet>
@@ -28,7 +28,7 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <UseOfMfc>Dynamic</UseOfMfc>
     <UseOfAtl>Dynamic</UseOfAtl>
     <CharacterSet>Unicode</CharacterSet>
@@ -40,11 +40,13 @@
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
     <Import Project="$(ARPDIR)\WBFL\WBFL.props" />
     <Import Project="$(ARPDIR)\PGSuper\PGSuper.props" />
+    <Import Project="Python.props" />
   </ImportGroup>
   <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="PropertySheets">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
     <Import Project="$(ARPDIR)\WBFL\WBFL.props" />
     <Import Project="$(ARPDIR)\PGSuper\PGSuper.props" />
+    <Import Project="Python.props" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
@@ -60,7 +62,15 @@
     <OutDir>$(ARPDIR)\BridgeLink\RegFreeCOM\$(Platform)\$(Configuration)\</OutDir>
     <IntDir>$(Platform)\$(Configuration)\</IntDir>
     <IgnoreImportLibrary>true</IgnoreImportLibrary>
-    <LinkIncremental>true</LinkIncremental>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <!-- Run/F5 starts BridgeLink from the folder this project builds into. Python's folder is put on
+       PATH so BridgeLink can load python3XX.dll. A .vcxproj.user file can override these. -->
+  <PropertyGroup>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+    <LocalDebuggerCommand>$(ARPDIR)\BridgeLink\RegFreeCOM\$(Platform)\$(Configuration)\BridgeLink.exe</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>$(ARPDIR)\BridgeLink\RegFreeCOM\$(Platform)\$(Configuration)\</LocalDebuggerWorkingDirectory>
+    <LocalDebuggerEnvironment>PATH=$(PythonDir);$(Path)</LocalDebuggerEnvironment>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <Midl>
@@ -70,7 +80,8 @@
     </Midl>
     <ClCompile>
       <Optimization>Disabled</Optimization>
-      <AdditionalIncludeDirectories>$(ARPDIR)\BridgeLink\Include;$(PYTHONDIR)\include;\scintilla\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ARPDIR)\BridgeLink\Include;$(ProjectDir)extern\pybind11\include;$(ProjectDir)extern\scintilla\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
       <PreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;_USRDLL;_ATL_NO_UUIDOF;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
       <PrecompiledHeader>Use</PrecompiledHeader>
@@ -90,10 +101,10 @@
     </ResourceCompile>
     <Link>
       <ModuleDefinitionFile>.\PGSuperScriptingExtension.def</ModuleDefinitionFile>
-      <GenerateDebugInformation>DebugFastLink</GenerateDebugInformation>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
       <SubSystem>Windows</SubSystem>
       <TargetMachine>MachineX64</TargetMachine>
-      <AdditionalLibraryDirectories>$(ARPDIR)\BridgeLink\RegFreeCOM\$(Platform)\$(Configuration);$(BOOSTDIR)\stage\lib;$(PYTHONDIR)\libs</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(ARPDIR)\BridgeLink\RegFreeCOM\$(Platform)\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <LinkTimeCodeGeneration>Default</LinkTimeCodeGeneration>
       <ShowProgress>NotSet</ShowProgress>
     </Link>
@@ -105,12 +116,9 @@
       <EnableDpiAwareness>PerMonitorHighDPIAware</EnableDpiAwareness>
     </Manifest>
     <CustomBuildStep>
-      <Command>xcopy /y/d $(BOOSTDIR)\stage\lib\boost_python311-vc143-mt-gyd-x64-1_86.dll $(ARPDIR)\BridgeLink\RegFreeCOM\$(Platform)\$(Configuration)\
-xcopy /y/d $(ProjectDir)Scripting.Manifest.PGSuper $(ARPDIR)\BridgeLink\RegFreeCOM\$(Platform)\$(Configuration)</Command>
-    </CustomBuildStep>
-    <CustomBuildStep>
-      <Outputs>$(ARPDIR)\BridgeLink\RegFreeCOM\$(Platform)\$(Configuration)\boost_python310-vc143-mt-gyd-x64-1_79.dll</Outputs>
-      <Message>Copying boost python to BridgeLink</Message>
+      <Command>xcopy /y/d "$(ProjectDir)Scripting.Manifest.PGSuper" "$(OutDir)"</Command>
+      <Outputs>$(OutDir)Scripting.Manifest.PGSuper</Outputs>
+      <Message>Copying Scripting.Manifest.PGSuper to BridgeLink</Message>
     </CustomBuildStep>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -119,7 +127,8 @@ xcopy /y/d $(ProjectDir)Scripting.Manifest.PGSuper $(ARPDIR)\BridgeLink\RegFreeC
       <DllDataFileName />
     </Midl>
     <ClCompile>
-      <AdditionalIncludeDirectories>$(ARPDIR)\BridgeLink\Include;$(PYTHONDIR)\include;\scintilla\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ARPDIR)\BridgeLink\Include;$(ProjectDir)extern\pybind11\include;$(ProjectDir)extern\scintilla\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
       <PreprocessorDefinitions>WIN32;_WINDOWS;xWBFL_MODERNIZATION;NDEBUG;_USRDLL;_ATL_NO_UUIDOF;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
       <PrecompiledHeader>Use</PrecompiledHeader>
@@ -140,12 +149,12 @@ xcopy /y/d $(ProjectDir)Scripting.Manifest.PGSuper $(ARPDIR)\BridgeLink\RegFreeC
     </ResourceCompile>
     <Link>
       <ModuleDefinitionFile>.\PGSuperScriptingExtension.def</ModuleDefinitionFile>
-      <GenerateDebugInformation>DebugFastLink</GenerateDebugInformation>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
       <SubSystem>Windows</SubSystem>
       <OptimizeReferences>true</OptimizeReferences>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <TargetMachine>MachineX64</TargetMachine>
-      <AdditionalLibraryDirectories>$(ARPDIR)\BridgeLink\RegFreeCOM\$(Platform)\$(Configuration);$(BOOSTDIR)\stage\lib;$(PYTHONDIR)\libs</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(ARPDIR)\BridgeLink\RegFreeCOM\$(Platform)\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <LinkTimeCodeGeneration>Default</LinkTimeCodeGeneration>
       <ShowProgress>NotSet</ShowProgress>
     </Link>
@@ -161,15 +170,14 @@ xcopy /y/d $(ProjectDir)Scripting.Manifest.PGSuper $(ARPDIR)\BridgeLink\RegFreeC
       <EnableDpiAwareness>PerMonitorHighDPIAware</EnableDpiAwareness>
     </Manifest>
     <CustomBuildStep>
-      <Outputs>$(ARPDIR)\BridgeLink\RegFreeCOM\$(Platform)\$(Configuration)\boost_python310-vc143-mt-x64-1_79.dll</Outputs>
-      <Command>xcopy /y/d $(BOOSTDIR)\stage\lib\boost_python311-vc143-mt-x64-1_86.dll $(ARPDIR)\BridgeLink\RegFreeCOM\$(Platform)\$(Configuration)\
-xcopy /y/d $(ProjectDir)Scripting.Manifest.PGSuper $(ARPDIR)\BridgeLink\RegFreeCOM\$(Platform)\$(Configuration)</Command>
-      <Message>Copying boost python to BridgeLink</Message>
+      <Command>xcopy /y/d "$(ProjectDir)Scripting.Manifest.PGSuper" "$(OutDir)"</Command>
+      <Outputs>$(OutDir)Scripting.Manifest.PGSuper</Outputs>
+      <Message>Copying Scripting.Manifest.PGSuper to BridgeLink</Message>
     </CustomBuildStep>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Bindings.cpp" />
-    <ClCompile Include="Console.cpp" />
+    <ClCompile Include="PythonConsoleView.cpp" />
     <ClCompile Include="dllmain.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
       </PrecompiledHeader>
@@ -179,7 +187,6 @@ xcopy /y/d $(ProjectDir)Scripting.Manifest.PGSuper $(ARPDIR)\BridgeLink\RegFreeC
       <CompileAsManaged Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</CompileAsManaged>
     </ClCompile>
     <ClCompile Include="ExceptionHandlers.cpp" />
-    <ClCompile Include="GILManager.cpp" />
     <ClCompile Include="MacroDlg.cpp" />
     <ClCompile Include="PGSuperScriptingAgent.cpp" />
     <ClCompile Include="PGSuperScriptingAgentImp.cpp" />
@@ -200,7 +207,6 @@ xcopy /y/d $(ProjectDir)Scripting.Manifest.PGSuper $(ARPDIR)\BridgeLink\RegFreeC
     <ClCompile Include="PyGirderPropertiesGraphViewController.cpp" />
     <ClCompile Include="PyGraphManager.cpp" />
     <ClCompile Include="PyGraphTypes.cpp" />
-    <ClCompile Include="PyIORedirector.cpp" />
     <ClCompile Include="PyLimits.cpp" />
     <ClCompile Include="PyLoadModifiers.cpp" />
     <ClCompile Include="PyLoadsView.cpp" />
@@ -209,6 +215,7 @@ xcopy /y/d $(ProjectDir)Scripting.Manifest.PGSuper $(ARPDIR)\BridgeLink\RegFreeC
     <ClCompile Include="PyPGSuperTypes.cpp" />
     <ClCompile Include="PyPointOfInterest.cpp" />
     <ClCompile Include="PyPointOfInterestTypes.cpp" />
+    <ClCompile Include="PyProjectTypes.cpp" />
     <ClCompile Include="PyProjectProperties.cpp" />
     <ClCompile Include="PyReportManager.cpp" />
     <ClCompile Include="PyRoadway.cpp" />
@@ -226,19 +233,20 @@ xcopy /y/d $(ProjectDir)Scripting.Manifest.PGSuper $(ARPDIR)\BridgeLink\RegFreeC
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="StreamEdit.cpp" />
+    <ClCompile Include="PythonOutput.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="PGSuperScriptingExtension.def" />
     <None Include="Scripting.Manifest.PGSuper" />
+    <None Include="Python.props" />
+    <None Include="README.md" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Bindings.h" />
     <ClInclude Include="CLSID.h" />
-    <ClInclude Include="Console.h" />
+    <ClInclude Include="PythonConsoleView.h" />
     <ClInclude Include="dllmain.h" />
     <ClInclude Include="ExceptionHandlers.h" />
-    <ClInclude Include="GILManager.h" />
     <ClInclude Include="MacroDlg.h" />
     <ClInclude Include="PGSuperScriptingAgentImp.h" />
     <ClInclude Include="PyAnalysisResultsGraphViewController.h" />
@@ -258,7 +266,6 @@ xcopy /y/d $(ProjectDir)Scripting.Manifest.PGSuper $(ARPDIR)\BridgeLink\RegFreeC
     <ClInclude Include="PyGirderPropertiesGraphViewController.h" />
     <ClInclude Include="PyGraphManager.h" />
     <ClInclude Include="PyGraphTypes.h" />
-    <ClInclude Include="PyIORedirector.h" />
     <ClInclude Include="PyLimits.h" />
     <ClInclude Include="PyLoadModifiers.h" />
     <ClInclude Include="PyLoadsView.h" />
@@ -267,6 +274,7 @@ xcopy /y/d $(ProjectDir)Scripting.Manifest.PGSuper $(ARPDIR)\BridgeLink\RegFreeC
     <ClInclude Include="PyPGSuperTypes.h" />
     <ClInclude Include="PyPointOfInterest.h" />
     <ClInclude Include="PyPointOfInterestTypes.h" />
+    <ClInclude Include="PyProjectTypes.h" />
     <ClInclude Include="PyProjectProperties.h" />
     <ClInclude Include="PyReportManager.h" />
     <ClInclude Include="PyRoadway.h" />
@@ -283,7 +291,7 @@ xcopy /y/d $(ProjectDir)Scripting.Manifest.PGSuper $(ARPDIR)\BridgeLink\RegFreeC
     <ClInclude Include="Scripting.h" />
     <ClInclude Include="ScriptingCommandLineInfo.h" />
     <ClInclude Include="stdafx.h" />
-    <ClInclude Include="StreamEdit.h" />
+    <ClInclude Include="PythonOutput.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="PGSuperScriptingAgent.rc" />

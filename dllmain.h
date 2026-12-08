@@ -41,7 +41,7 @@ public:
    virtual BOOL InitInstance() override;
    virtual int ExitInstance() override;
 
-   CString GetScriptPath() const;
+   const CString& GetScriptPath() const;
 
    DECLARE_MESSAGE_MAP()
 

@@ -15,56 +15,51 @@ void CPyDeflectionHistoryGraphViewController::Init(const std::shared_ptr<IDeflec
 
 void CPyDeflectionHistoryGraphViewController::SelectLocation(const pgsPointOfInterest& poi)
 {
-   m_pMyViewController->SelectLocation(poi);
+   Open(m_pMyViewController)->SelectLocation(poi);
 }
 
 const pgsPointOfInterest& CPyDeflectionHistoryGraphViewController::GetLocation() const
 {
-   return m_pMyViewController->GetLocation();
+   return Open(m_pMyViewController)->GetLocation();
 }
 
 void CPyDeflectionHistoryGraphViewController::SetXAxisType(IDeflectionHistoryGraphViewController::XAxisType type)
 {
-   m_pMyViewController->SetXAxisType(type);
+   Open(m_pMyViewController)->SetXAxisType(type);
 }
 
 IDeflectionHistoryGraphViewController::XAxisType CPyDeflectionHistoryGraphViewController::GetXAxisType() const
 {
-   return m_pMyViewController->GetXAxisType();
+   return Open(m_pMyViewController)->GetXAxisType();
 }
 
 void CPyDeflectionHistoryGraphViewController::SetIncludeElevationAdjustment(bool bAdjust)
 {
-   m_pMyViewController->IncludeElevationAdjustment(bAdjust);
+   Open(m_pMyViewController)->IncludeElevationAdjustment(bAdjust);
 }
 
 bool CPyDeflectionHistoryGraphViewController::GetIncludeElevationAdjustment() const
 {
-   return m_pMyViewController->IncludeElevationAdjustment();
+   return Open(m_pMyViewController)->IncludeElevationAdjustment();
 }
 
 void CPyDeflectionHistoryGraphViewController::SetIncludeUnrecoverableDefl(bool bInclude)
 {
-   m_pMyViewController->IncludeUnrecoverableDefl(bInclude);
+   Open(m_pMyViewController)->IncludeUnrecoverableDefl(bInclude);
 }
 
 bool CPyDeflectionHistoryGraphViewController::GetIncludeUnrecoverableDefl() const
 {
-   return m_pMyViewController->IncludeUnrecoverableDefl();
+   return Open(m_pMyViewController)->IncludeUnrecoverableDefl();
 }
 
 void CPyDeflectionHistoryGraphViewController::SetShowGrid(bool bShow)
 {
-   m_pMyViewController->ShowGrid(bShow);
+   Open(m_pMyViewController)->ShowGrid(bShow);
 }
 
 bool CPyDeflectionHistoryGraphViewController::GetShowGrid() const
 {
-   return m_pMyViewController->ShowGrid();
+   return Open(m_pMyViewController)->ShowGrid();
 }
 
-CPyDeflectionHistoryGraphViewController* CPyDeflectionHistoryGraphViewController::GetGraphController(CPyViewControllerBase* pController)
-{
-   auto pMyController = static_cast<CPyDeflectionHistoryGraphViewController*>(pController);
-   return pMyController;
-}

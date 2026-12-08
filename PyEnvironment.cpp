@@ -9,24 +9,25 @@ void CPyEnvironment::Init(std::weak_ptr<WBFL::EAF::Broker> pBroker)
 
 void CPyEnvironment::Reset()
 {
+   m_pEnvironment.reset();
 }
 
 pgsTypes::ExposureCondition CPyEnvironment::GetExposureCondition() const
 {
-   return m_pEnvironment.lock()->GetExposureCondition();
+   return Lock(m_pEnvironment)->GetExposureCondition();
 }
 
 void CPyEnvironment::SetExposureCondition(pgsTypes::ExposureCondition newVal)
 {
-   m_pEnvironment.lock()->SetExposureCondition(newVal);
+   Lock(m_pEnvironment)->SetExposureCondition(newVal);
 }
 
 Float64 CPyEnvironment::GetRelHumidity() const
 {
-   return m_pEnvironment.lock()->GetRelHumidity();
+   return Lock(m_pEnvironment)->GetRelHumidity();
 }
 
 void CPyEnvironment::SetRelHumidity(Float64 newVal)
 {
-   m_pEnvironment.lock()->SetRelHumidity(newVal);
+   Lock(m_pEnvironment)->SetRelHumidity(newVal);
 }

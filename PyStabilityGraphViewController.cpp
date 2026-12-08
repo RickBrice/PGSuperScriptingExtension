@@ -15,36 +15,31 @@ void CPyStabilityGraphViewController::Init(const std::shared_ptr<IStabilityGraph
 
 const CSegmentKey& CPyStabilityGraphViewController::GetSegment() const
 {
-   return m_pMyViewController->GetSegment();
+   return Open(m_pMyViewController)->GetSegment();
 }
 
 void CPyStabilityGraphViewController::SelectSegment(const CSegmentKey& segmentKey)
 {
-   m_pMyViewController->SelectSegment(segmentKey);
+   Open(m_pMyViewController)->SelectSegment(segmentKey);
 }
 
 void CPyStabilityGraphViewController::SetViewMode(IStabilityGraphViewController::ViewMode mode)
 {
-   m_pMyViewController->SetViewMode(mode);
+   Open(m_pMyViewController)->SetViewMode(mode);
 }
 
 IStabilityGraphViewController::ViewMode CPyStabilityGraphViewController::GetViewMode() const
 {
-   return m_pMyViewController->GetViewMode();
+   return Open(m_pMyViewController)->GetViewMode();
 }
 
 void CPyStabilityGraphViewController::SetShowGrid(bool bShow)
 {
-   m_pMyViewController->ShowGrid(bShow);
+   Open(m_pMyViewController)->ShowGrid(bShow);
 }
 
 bool CPyStabilityGraphViewController::GetShowGrid() const
 {
-   return m_pMyViewController->ShowGrid();
+   return Open(m_pMyViewController)->ShowGrid();
 }
 
-CPyStabilityGraphViewController* CPyStabilityGraphViewController::GetGraphController(CPyViewControllerBase* pController)
-{
-   auto pMyController = static_cast<CPyStabilityGraphViewController*>(pController);
-   return pMyController;
-}

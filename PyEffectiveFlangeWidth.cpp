@@ -9,14 +9,15 @@ void CPyEffectiveFlangeWidth::Init(std::weak_ptr<WBFL::EAF::Broker> pBroker)
 
 void CPyEffectiveFlangeWidth::Reset()
 {
+   m_pEffectiveFlangeWidth.reset();
 }
 
 bool CPyEffectiveFlangeWidth::GetIgnoreEffectiveFlangeWidthLimits() const
 {
-   return m_pEffectiveFlangeWidth.lock()->IgnoreEffectiveFlangeWidthLimits();
+   return Lock(m_pEffectiveFlangeWidth)->IgnoreEffectiveFlangeWidthLimits();
 }
 
 void CPyEffectiveFlangeWidth::SetIgnoreEffectiveFlangeWidthLimits(bool bIgnore)
 {
-   m_pEffectiveFlangeWidth.lock()->IgnoreEffectiveFlangeWidthLimits(bIgnore);
+   Lock(m_pEffectiveFlangeWidth)->IgnoreEffectiveFlangeWidthLimits(bIgnore);
 }

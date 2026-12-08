@@ -2,33 +2,32 @@
 # This script creates all graph combinations for the concrete properties graph
 ###################################
 
-import BridgeLink
+import bridgelink
 
-pgsuper = BridgeLink.GetPGSuper()
+pgsuper = bridgelink.get_pgsuper()
 
-graph_controller = pgsuper.Views.CreateGraphViewByName("Concrete Properties")
-concrete_properties_graph = BridgeLink.ConcretePropertiesGraph.GetGraphController(graph_controller)
+concrete_properties_graph = pgsuper.views.create_graph_view_by_name("Concrete Properties")
 
-property_types = [BridgeLink.ConcreteProperty.Fc, BridgeLink.ConcreteProperty.Ec] #, BridgeLink.ConcreteProperty.Shrinkage, BridgeLink.ConcreteProperty.Creep (for time step analysis only)
-element_types = [BridgeLink.ConcretePropertiesElement.Deck, BridgeLink.ConcretePropertiesElement.Segment] #, BridgeLink.ConcretePropertiesElement.Closure (for PGSplice only)
-xaxis_types = [BridgeLink.ConcretePropertiesXAxis.TimeLinear,BridgeLink.ConcretePropertiesXAxis.TimeLog,BridgeLink.ConcretePropertiesXAxis.AgeLinear,BridgeLink.ConcretePropertiesXAxis.AgeLog,BridgeLink.ConcretePropertiesXAxis.Interval]
+property_types = [bridgelink.ConcreteProperty.FC, bridgelink.ConcreteProperty.EC] #, bridgelink.ConcreteProperty.SHRINKAGE, bridgelink.ConcreteProperty.CREEP (for time step analysis only)
+element_types = [bridgelink.ConcretePropertiesElement.DECK, bridgelink.ConcretePropertiesElement.SEGMENT] #, bridgelink.ConcretePropertiesElement.CLOSURE (for PGSplice only)
+xaxis_types = [bridgelink.ConcretePropertiesXAxis.TIME_LINEAR,bridgelink.ConcretePropertiesXAxis.TIME_LOG,bridgelink.ConcretePropertiesXAxis.AGE_LINEAR,bridgelink.ConcretePropertiesXAxis.AGE_LOG,bridgelink.ConcretePropertiesXAxis.INTERVAL]
 
-concrete_properties_graph.ShowGrid = False
+concrete_properties_graph.show_grid = False
 
-nGroups = pgsuper.Bridge.GetGirderGroupCount();
+nGroups = pgsuper.bridge.girder_group_count;
 for group in range(0,nGroups):
-   nGirders = pgsuper.Bridge.GetGirderCount(group)
+   nGirders = pgsuper.bridge.get_girder_count(group)
    for girder in range(0,nGirders):
-      girderKey = BridgeLink.GirderKey(group,girder)
-      nSegments = pgsuper.Bridge.GetSegmentCount(girderKey)
+      girderKey = bridgelink.GirderKey(group,girder)
+      nSegments = pgsuper.bridge.get_segment_count(girderKey)
       for segment in range(0,nSegments):
-         segmentKey = BridgeLink.SegmentKey(group,girder,segment)
-         concrete_properties_graph.SelectSegment(segmentKey)
+         segmentKey = bridgelink.SegmentKey(group,girder,segment)
+         concrete_properties_graph.select_segment(segmentKey)
          for element in element_types:
-            concrete_properties_graph.Element = element
+            concrete_properties_graph.element = element
             for property in property_types:
-               concrete_properties_graph.Property = property
+               concrete_properties_graph.property = property
                for xaxis in xaxis_types:
-                  concrete_properties_graph.XAxis = xaxis
+                  concrete_properties_graph.x_axis = xaxis
 
-concrete_properties_graph.ShowGrid = True
+concrete_properties_graph.show_grid = True

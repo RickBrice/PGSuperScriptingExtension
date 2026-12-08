@@ -10,7 +10,7 @@ public:
    void Reset();
 
    IndexType GetReportBuilderCount();
-   boost::python::list GetReportNames();
+   std::vector<std::_tstring> GetReportNames();
 
 private:
    std::weak_ptr<IEAFReportManager> m_pReportManager;

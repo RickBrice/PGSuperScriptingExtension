@@ -24,7 +24,6 @@ public:
    void SetShowGrid(bool bShow);
    bool GetShowGrid() const;
 
-   static CPyConcretePropertiesGraphViewController* GetGraphController(CPyViewControllerBase* pController);
 
 private:
    std::shared_ptr<IConcretePropertiesGraphViewController> m_pMyViewController;

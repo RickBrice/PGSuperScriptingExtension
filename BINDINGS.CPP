@@ -49,30 +49,31 @@ void CPyPGSuper::Reset()
    m_LossParameters.Reset();
 
    m_MomentCapacity.Reset();
+   m_pVersionInfo.reset();
 }
 
 std::string CPyPGSuper::GetVersionString() const
 {
    USES_CONVERSION;
-   return T2A(m_pVersionInfo.lock()->GetVersionString(false));
+   return T2A(Lock(m_pVersionInfo)->GetVersionString(false));
 }
 
 std::string CPyPGSuper::GetVersionStringWithBuildNumber() const
 {
    USES_CONVERSION;
-   return T2A(m_pVersionInfo.lock()->GetVersionString(true));
+   return T2A(Lock(m_pVersionInfo)->GetVersionString(true));
 }
 
 std::string CPyPGSuper::GetVersion() const
 {
    USES_CONVERSION;
-   return T2A(m_pVersionInfo.lock()->GetVersion(false));
+   return T2A(Lock(m_pVersionInfo)->GetVersion(false));
 }
 
 std::string CPyPGSuper::GetVersionWithBuildNumber() const
 {
    USES_CONVERSION;
-   return T2A(m_pVersionInfo.lock()->GetVersion(true));
+   return T2A(Lock(m_pVersionInfo)->GetVersion(true));
 }
 
 CPyProjectProperties CPyPGSuper::Properties()

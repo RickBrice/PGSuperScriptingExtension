@@ -18,7 +18,7 @@ public:
    CPyLoadsView CreateLoadsView();
    void CreateLibraryEditorView();
    void CreateGraphView(IndexType idx);
-   CPyViewControllerBase* CreateGraphViewByName(LPCSTR strName);
+   std::unique_ptr<CPyViewControllerBase> CreateGraphViewByName(const std::_tstring& strName);
    void CreateReport(IndexType idx,bool bPrompt);
 
 private:
@@ -26,5 +26,5 @@ private:
    inline std::shared_ptr<WBFL::EAF::Broker> GetBroker() { return m_pBroker.lock(); }
    std::weak_ptr<IViews> m_pViews;
 
-   CPyViewControllerBase* CreateGraphContollerWrapper(const std::shared_ptr<IEAFViewController>& pController) const;
+   std::unique_ptr<CPyViewControllerBase> CreateGraphContollerWrapper(const std::shared_ptr<IEAFViewController>& pController) const;
 };

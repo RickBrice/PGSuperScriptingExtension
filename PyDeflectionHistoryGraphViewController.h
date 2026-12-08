@@ -24,7 +24,6 @@ public:
    void SetShowGrid(bool bShow);
    bool GetShowGrid() const;
 
-   static CPyDeflectionHistoryGraphViewController* GetGraphController(CPyViewControllerBase* pController);
 
 private:
    std::shared_ptr<IDeflectionHistoryGraphViewController> m_pMyViewController;

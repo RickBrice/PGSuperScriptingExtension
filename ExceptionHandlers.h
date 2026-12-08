@@ -1,4 +1,5 @@
 #pragma once
-
 #include <MFCTools\Exceptions.h>
-void handle_unwind_exception(CXUnwind* pException);
+
+// Translates C++ exceptions thrown by PGSuper into Python exceptions
+void register_exception_translators();

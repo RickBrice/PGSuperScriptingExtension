@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Locates the Python installation used to build the embedded interpreter.
+
+  Set the PYTHONDIR environment variable to the folder holding python.exe,
+  include\Python.h and libs\python3XX.lib (for example C:\Python313).
+
+  Nothing in the project names a Python version: pyconfig.h links the matching
+  python3XX.lib automatically. To move to a new Python version, point PYTHONDIR
+  at the new installation and rebuild. The extension then needs that version's
+  python3XX.dll at run time (see README.md).
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="UserMacros">
+    <PythonDir>$(PYTHONDIR)</PythonDir>
+    <PythonDir Condition="'$(PythonDir)' != '' And !HasTrailingSlash('$(PythonDir)')">$(PythonDir)\</PythonDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(PythonDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>$(PythonDir)libs;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <Target Name="CheckPythonDir" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(PythonDir)' == ''"
+           Text="PYTHONDIR is not set. Set the PYTHONDIR environment variable to your Python installation folder (the one holding include\Python.h and libs\python3XX.lib), then restart Visual Studio." />
+    <Error Condition="'$(PythonDir)' != '' And !Exists('$(PythonDir)include\Python.h')"
+           Text="PYTHONDIR is '$(PYTHONDIR)', but '$(PythonDir)include\Python.h' does not exist. PYTHONDIR must be a literal path to a Python installation (environment variables cannot refer to other variables with %24(...))." />
+    <Error Condition="!Exists('$(MSBuildThisFileDirectory)extern\pybind11\include\pybind11\pybind11.h')"
+           Text="pybind11 is missing. Clone with --recursive, or run: git submodule update --init" />
+  </Target>
+</Project>

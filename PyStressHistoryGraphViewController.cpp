@@ -15,46 +15,41 @@ void CPyStressHistoryGraphViewController::Init(const std::shared_ptr<IStressHist
 
 void CPyStressHistoryGraphViewController::SelectLocation(const pgsPointOfInterest& poi)
 {
-   m_pMyViewController->SelectLocation(poi);
+   Open(m_pMyViewController)->SelectLocation(poi);
 }
 
 const pgsPointOfInterest& CPyStressHistoryGraphViewController::GetLocation() const
 {
-   return m_pMyViewController->GetLocation();
+   return Open(m_pMyViewController)->GetLocation();
 }
 
 void CPyStressHistoryGraphViewController::SetXAxisType(IStressHistoryGraphViewController::XAxisType type)
 {
-   m_pMyViewController->SetXAxisType(type);
+   Open(m_pMyViewController)->SetXAxisType(type);
 }
 
 IStressHistoryGraphViewController::XAxisType CPyStressHistoryGraphViewController::GetXAxisType() const
 {
-   return m_pMyViewController->GetXAxisType();
+   return Open(m_pMyViewController)->GetXAxisType();
 }
 
 void CPyStressHistoryGraphViewController::SelectStressLocation(pgsTypes::StressLocation stressLocation, bool bEnable)
 {
-   m_pMyViewController->Stresses(stressLocation, bEnable);
+   Open(m_pMyViewController)->Stresses(stressLocation, bEnable);
 }
 
 bool CPyStressHistoryGraphViewController::IsStressLocationSelected(pgsTypes::StressLocation stressLocation) const
 {
-   return m_pMyViewController->Stresses(stressLocation);
+   return Open(m_pMyViewController)->Stresses(stressLocation);
 }
 
 void CPyStressHistoryGraphViewController::SetShowGrid(bool bShow)
 {
-   m_pMyViewController->ShowGrid(bShow);
+   Open(m_pMyViewController)->ShowGrid(bShow);
 }
 
 bool CPyStressHistoryGraphViewController::GetShowGrid() const
 {
-   return m_pMyViewController->ShowGrid();
+   return Open(m_pMyViewController)->ShowGrid();
 }
 
-CPyStressHistoryGraphViewController* CPyStressHistoryGraphViewController::GetGraphController(CPyViewControllerBase* pController)
-{
-   auto pMyController = static_cast<CPyStressHistoryGraphViewController*>(pController);
-   return pMyController;
-}

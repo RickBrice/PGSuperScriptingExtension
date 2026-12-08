@@ -21,7 +21,6 @@ public:
    void SetShowGrid(bool bShow);
    bool GetShowGrid() const;
 
-   static CPyStressHistoryGraphViewController* GetGraphController(CPyViewControllerBase* pController);
 
 private:
    std::shared_ptr<IStressHistoryGraphViewController> m_pMyViewController;

@@ -82,8 +82,14 @@ void CMacroDlg::OnRun()
 {
    // TODO: Add your control notification handler code here
    CComboBox* pCB = (CComboBox*)GetDlgItem(IDC_MACROS);
+   int curSel = pCB->GetCurSel();
+   if (curSel == CB_ERR || m_pScriptEngine == nullptr)
+   {
+      return; // no macro selected
+   }
+
    CString strScript;
-   pCB->GetLBText(pCB->GetCurSel(), strScript);
+   pCB->GetLBText(curSel, strScript);
 
    auto pBroker = EAFGetBroker();
    GET_IFACE2(pBroker, IScripting, pScripting);
@@ -156,8 +162,9 @@ void CMacroDlg::OnCreate()
    }
    else
    {
-      CString strBoilerPlate(_T("#Script\r\nimport BridgeLink\r\npgsuper = BridgeLink.GetPGSuper()\r\n#your script goes here"));
-      f.Write(strBoilerPlate,strBoilerPlate.GetLength());
+      // Python reads macro files as UTF-8
+      const char* strBoilerPlate = "# Macro\nimport bridgelink\n\npgsuper = bridgelink.get_pgsuper()\n\n# your macro goes here\n";
+      f.Write(strBoilerPlate, (UINT)strlen(strBoilerPlate));
       f.Close();
       pCB->AddString(strScript);
       m_pScriptEngine->Edit(strScriptFile);

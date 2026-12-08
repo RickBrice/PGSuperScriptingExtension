@@ -9,76 +9,65 @@ void CPyProjectProperties::Init(std::weak_ptr<WBFL::EAF::Broker> pBroker)
 
 void CPyProjectProperties::Reset()
 {
+   m_pProjectProperties.reset();
 }
 
-std::string CPyProjectProperties::GetBridgeName() const
+std::_tstring CPyProjectProperties::GetBridgeName() const
 {
-   USES_CONVERSION;
-   return T2A(m_pProjectProperties.lock()->GetBridgeName());
+   return std::_tstring(Lock(m_pProjectProperties)->GetBridgeName());
 }
 
-void CPyProjectProperties::SetBridgeName(LPCSTR strName)
+void CPyProjectProperties::SetBridgeName(const std::_tstring& strName)
 {
-   USES_CONVERSION;
-   m_pProjectProperties.lock()->SetBridgeName(A2T(strName));
+   Lock(m_pProjectProperties)->SetBridgeName(strName.c_str());
 }
 
-std::string CPyProjectProperties::GetBridgeID() const
+std::_tstring CPyProjectProperties::GetBridgeID() const
 {
-   USES_CONVERSION;
-   return T2A(m_pProjectProperties.lock()->GetBridgeID());
+   return std::_tstring(Lock(m_pProjectProperties)->GetBridgeID());
 }
 
-void CPyProjectProperties::SetBridgeID(LPCSTR strID)
+void CPyProjectProperties::SetBridgeID(const std::_tstring& strID)
 {
-   USES_CONVERSION;
-   m_pProjectProperties.lock()->SetBridgeID(A2T(strID));
+   Lock(m_pProjectProperties)->SetBridgeID(strID.c_str());
 }
 
-std::string CPyProjectProperties::GetJobNumber() const
+std::_tstring CPyProjectProperties::GetJobNumber() const
 {
-   USES_CONVERSION;
-   return T2A(m_pProjectProperties.lock()->GetJobNumber());
+   return std::_tstring(Lock(m_pProjectProperties)->GetJobNumber());
 }
 
-void CPyProjectProperties::SetJobNumber(LPCSTR strJobNumber)
+void CPyProjectProperties::SetJobNumber(const std::_tstring& strJobNumber)
 {
-   USES_CONVERSION;
-   m_pProjectProperties.lock()->SetJobNumber(A2T(strJobNumber));
+   Lock(m_pProjectProperties)->SetJobNumber(strJobNumber.c_str());
 }
 
-std::string CPyProjectProperties::GetEngineer() const
+std::_tstring CPyProjectProperties::GetEngineer() const
 {
-   USES_CONVERSION;
-   return T2A(m_pProjectProperties.lock()->GetEngineer());
+   return std::_tstring(Lock(m_pProjectProperties)->GetEngineer());
 }
 
-void CPyProjectProperties::SetEngineer(LPCSTR strEngineer)
+void CPyProjectProperties::SetEngineer(const std::_tstring& strEngineer)
 {
-   USES_CONVERSION;
-   m_pProjectProperties.lock()->SetEngineer(A2T(strEngineer));
+   Lock(m_pProjectProperties)->SetEngineer(strEngineer.c_str());
 }
 
-std::string CPyProjectProperties::GetCompany() const
+std::_tstring CPyProjectProperties::GetCompany() const
 {
-   USES_CONVERSION;
-   return T2A(m_pProjectProperties.lock()->GetCompany());
+   return std::_tstring(Lock(m_pProjectProperties)->GetCompany());
 }
 
-void CPyProjectProperties::SetCompany(LPCSTR strCompany)
+void CPyProjectProperties::SetCompany(const std::_tstring& strCompany)
 {
-   USES_CONVERSION;
-   m_pProjectProperties.lock()->SetCompany(A2T(strCompany));
+   Lock(m_pProjectProperties)->SetCompany(strCompany.c_str());
 }
 
-std::string CPyProjectProperties::GetComments() const
+std::_tstring CPyProjectProperties::GetComments() const
 {
-   USES_CONVERSION;
-   return T2A(m_pProjectProperties.lock()->GetComments());
+   return std::_tstring(Lock(m_pProjectProperties)->GetComments());
 }
 
-void CPyProjectProperties::SetComments(LPCSTR strComments)
+void CPyProjectProperties::SetComments(const std::_tstring& strComments)
 {
-   USES_CONVERSION;
-   m_pProjectProperties.lock()->SetComments(A2T(strComments));
+   Lock(m_pProjectProperties)->SetComments(strComments.c_str());
 }

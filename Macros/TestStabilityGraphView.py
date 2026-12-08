@@ -2,27 +2,26 @@
 # This script creates all graph combinations for the concrete properties graph
 ###################################
 
-import BridgeLink
+import bridgelink
 
-pgsuper = BridgeLink.GetPGSuper()
+pgsuper = bridgelink.get_pgsuper()
 
-graph_controller = pgsuper.Views.CreateGraphViewByName("Girder Stability")
-stability_graph = BridgeLink.StabilityGraph.GetGraphController(graph_controller)
+stability_graph = pgsuper.views.create_graph_view_by_name("Girder Stability")
 
-graph_modes = [BridgeLink.StabilityGraphMode.Lifting, BridgeLink.StabilityGraphMode.Hauling]
+graph_modes = [bridgelink.StabilityGraphMode.LIFTING, bridgelink.StabilityGraphMode.HAULING]
 
-stability_graph.ShowGrid = False
+stability_graph.show_grid = False
 
-nGroups = pgsuper.Bridge.GetGirderGroupCount();
+nGroups = pgsuper.bridge.girder_group_count;
 for group in range(0,nGroups):
-   nGirders = pgsuper.Bridge.GetGirderCount(group)
+   nGirders = pgsuper.bridge.get_girder_count(group)
    for girder in range(0,nGirders):
-      girderKey = BridgeLink.GirderKey(group,girder)
-      nSegments = pgsuper.Bridge.GetSegmentCount(girderKey)
+      girderKey = bridgelink.GirderKey(group,girder)
+      nSegments = pgsuper.bridge.get_segment_count(girderKey)
       for segment in range(0,nSegments):
-         segmentKey = BridgeLink.SegmentKey(group,girder,segment)
-         stability_graph.SelectSegment(segmentKey)
+         segmentKey = bridgelink.SegmentKey(group,girder,segment)
+         stability_graph.select_segment(segmentKey)
          for mode in graph_modes:
-            stability_graph.Mode = mode
+            stability_graph.mode = mode
 
-stability_graph.ShowGrid = True
+stability_graph.show_grid = True

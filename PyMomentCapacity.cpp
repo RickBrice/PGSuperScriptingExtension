@@ -9,9 +9,10 @@ void CPyMomentCapacity::Init(std::weak_ptr<WBFL::EAF::Broker> pBroker)
 
 void CPyMomentCapacity::Reset()
 {
+   m_pMomentCapacity.reset();
 }
 
 const MINMOMENTCAPDETAILS& CPyMomentCapacity::GetMinMomentCapacityDetails(IntervalIndexType intervalIdx, const pgsPointOfInterest& poi, bool bPositiveMoment)
 {
-   return *(m_pMomentCapacity.lock()->GetMinMomentCapacityDetails(intervalIdx, poi, bPositiveMoment));
+   return *(Lock(m_pMomentCapacity)->GetMinMomentCapacityDetails(intervalIdx, poi, bPositiveMoment));
 }

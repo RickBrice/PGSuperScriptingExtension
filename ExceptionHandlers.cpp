@@ -1,12 +1,20 @@
 #include "stdafx.h"
 #include "ExceptionHandlers.h"
 
-void handle_unwind_exception(CXUnwind* pException)
+void register_exception_translators()
 {
-   USES_CONVERSION;
-   std::_tstring strMsg;
-   pException->GetErrorMessage(&strMsg);
-   PyErr_SetString(PyExc_RuntimeError, T2A(strMsg.c_str()));
-   //PyErr_Print();
-   //throw pException;
+   py::register_exception_translator([](std::exception_ptr p)
+      {
+         try
+         {
+            if (p) std::rethrow_exception(p);
+         }
+         catch (CXUnwind* pException)
+         {
+            std::_tstring strMsg;
+            pException->GetErrorMessage(&strMsg);
+            pException->Delete();
+            py::set_error(PyExc_RuntimeError, py::str(py::cast(strMsg)));
+         }
+      });
 }

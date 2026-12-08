@@ -15,7 +15,7 @@ void CPyGirderPropertiesGraphViewController::Init(const std::shared_ptr<IGirderP
 
 void CPyGirderPropertiesGraphViewController::SetPropertyType(CGirderPropertiesGraphBuilder::PropertyType propertyType)
 {
-   if (!m_pMyViewController->SetPropertyType(propertyType))
+   if (!Open(m_pMyViewController)->SetPropertyType(propertyType))
    {
       PyErr_SetString(PyExc_TypeError, "Invalid girder property type");
    }
@@ -23,17 +23,17 @@ void CPyGirderPropertiesGraphViewController::SetPropertyType(CGirderPropertiesGr
 
 CGirderPropertiesGraphBuilder::PropertyType CPyGirderPropertiesGraphViewController::GetPropertyType() const
 {
-   return m_pMyViewController->GetPropertyType();
+   return Open(m_pMyViewController)->GetPropertyType();
 }
 
 bool CPyGirderPropertiesGraphViewController::IsInvariantProperty(CGirderPropertiesGraphBuilder::PropertyType propertyType) const
 {
-   return m_pMyViewController->IsInvariantProperty(propertyType);
+   return Open(m_pMyViewController)->IsInvariantProperty(propertyType);
 }
 
 void CPyGirderPropertiesGraphViewController::SetSectionPropertyType(pgsTypes::SectionPropertyType type)
 {
-   if (!m_pMyViewController->SetSectionPropertyType(type))
+   if (!Open(m_pMyViewController)->SetSectionPropertyType(type))
    {
       PyErr_SetString(PyExc_TypeError, "Invalid section property type");
    }
@@ -41,61 +41,56 @@ void CPyGirderPropertiesGraphViewController::SetSectionPropertyType(pgsTypes::Se
 
 pgsTypes::SectionPropertyType CPyGirderPropertiesGraphViewController::GetSectionPropertyType() const
 {
-   return m_pMyViewController->GetSectionPropertyType();
+   return Open(m_pMyViewController)->GetSectionPropertyType();
 }
 
 const CGirderKey& CPyGirderPropertiesGraphViewController::GetGirder() const
 {
-   return m_pMyViewController->GetGirder();
+   return Open(m_pMyViewController)->GetGirder();
 }
 
 void CPyGirderPropertiesGraphViewController::SelectGirder(const CGirderKey& girderKey)
 {
-   m_pMyViewController->SelectGirder(girderKey);
+   Open(m_pMyViewController)->SelectGirder(girderKey);
 }
 
 void CPyGirderPropertiesGraphViewController::SetInterval(IntervalIndexType intervalIdx)
 {
-   m_pMyViewController->SetInterval(intervalIdx);
+   Open(m_pMyViewController)->SetInterval(intervalIdx);
 }
 
 IntervalIndexType CPyGirderPropertiesGraphViewController::GetInterval() const
 {
-   return m_pMyViewController->GetInterval();
+   return Open(m_pMyViewController)->GetInterval();
 }
 
 IntervalIndexType CPyGirderPropertiesGraphViewController::GetFirstInterval() const
 {
-   return m_pMyViewController->GetFirstInterval();
+   return Open(m_pMyViewController)->GetFirstInterval();
 }
 
 IntervalIndexType CPyGirderPropertiesGraphViewController::GetLastInterval() const
 {
-   return m_pMyViewController->GetLastInterval();
+   return Open(m_pMyViewController)->GetLastInterval();
 }
 
 void CPyGirderPropertiesGraphViewController::SetShowGrid(bool bShow)
 {
-   m_pMyViewController->ShowGrid(bShow);
+   Open(m_pMyViewController)->ShowGrid(bShow);
 }
 
 bool CPyGirderPropertiesGraphViewController::GetShowGrid() const
 {
-   return m_pMyViewController->ShowGrid();
+   return Open(m_pMyViewController)->ShowGrid();
 }
 
 void CPyGirderPropertiesGraphViewController::SetShowGirder(bool bShow)
 {
-   m_pMyViewController->ShowGirder(bShow);
+   Open(m_pMyViewController)->ShowGirder(bShow);
 }
 
 bool CPyGirderPropertiesGraphViewController::GetShowGirder() const
 {
-   return m_pMyViewController->ShowGirder();
+   return Open(m_pMyViewController)->ShowGirder();
 }
 
-CPyGirderPropertiesGraphViewController* CPyGirderPropertiesGraphViewController::GetGraphController(CPyViewControllerBase* pController)
-{
-   auto pMyController = static_cast<CPyGirderPropertiesGraphViewController*>(pController);
-   return pMyController;
-}

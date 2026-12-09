@@ -73,6 +73,38 @@ PYBIND11_EMBEDDED_MODULE(bridgelink, m)
    export_point_of_interest_types(m);
 }
 
+// Scripts use WBFL's own Python bindings, the wbfl package from pyWBFL (wbfl.units, wbfl.geometry,
+// wbfl.cogo...), for WBFL types. In a development setup the package is pyWBFL's build output,
+// %ARPDIR%\pyWBFL\build\x64\<configuration>; pyWBFL must be built against the same WBFL as BridgeLink.
+// It is appended to sys.path, so a wbfl package found through PYTHONPATH or installed with BridgeLink
+// comes first. (Where BridgeLink installs the package is still to be decided.)
+static void AddPyWBFLDevelopmentBuildToPath()
+{
+#if defined _DEBUG
+   const char* configuration = "Debug";
+#else
+   const char* configuration = "Release";
+#endif
+
+   try
+   {
+      auto os = py::module_::import("os");
+      auto arpdir = os.attr("environ").attr("get")("ARPDIR");
+      if (arpdir.is_none()) return;
+
+      auto path = os.attr("path");
+      auto build = path.attr("join")(arpdir, "pyWBFL", "build", "x64", configuration);
+      if (path.attr("isdir")(path.attr("join")(build, "wbfl")).cast<bool>())
+      {
+         py::module_::import("sys").attr("path").attr("append")(build);
+      }
+   }
+   catch (py::error_already_set& e)
+   {
+      e.discard_as_unraisable("adding the pyWBFL build folder to sys.path");
+   }
+}
+
 BEGIN_MESSAGE_MAP(CExtensionApp, CWinApp)
 END_MESSAGE_MAP()
 
@@ -107,6 +139,7 @@ BOOL CExtensionApp::InitInstance()
    // (the UI thread) holds the GIL from here on.
    py::initialize_interpreter();
    CPythonOutput::Instance().Install(); // Python output goes to the Python Console view
+   AddPyWBFLDevelopmentBuildToPath();
 
    return CWinApp::InitInstance();
 }

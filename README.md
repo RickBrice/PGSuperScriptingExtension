@@ -62,6 +62,19 @@ Values are in PGSuper's internal (SI) units.
 
 See the `Macros` folder for examples.
 
+## WBFL types: the `wbfl` package
+WBFL's own Python bindings come from [pyWBFL](https://github.com/RickBrice/pyWBFL), the `wbfl` package:
+`wbfl.units`, `wbfl.geometry`, `wbfl.cogo` and so on. Scripts can import it inside BridgeLink, and the
+`bridgelink` module doesn't register WBFL types itself, so a `wbfl.cogo.Station` or `wbfl.geometry.Point2d`
+is the same class everywhere.
+
+In a development setup, build pyWBFL (the same configuration as BridgeLink) next to the other ARP
+repositories. The extension adds `%ARPDIR%\pyWBFL\build\x64\<Configuration>` to `sys.path` when it
+starts; a `wbfl` package on `PYTHONPATH` takes precedence. pyWBFL must be built against the same WBFL as
+BridgeLink, because inside BridgeLink it uses BridgeLink's WBFL DLLs: rebuild it when WBFL changes.
+
+`Macros\TestWBFL.py` checks that it works.
+
 ## Third-party code
 * `extern/pybind11`: pybind11, git submodule (BSD license).
 * `extern/scintilla`: headers from Scintilla 4.0.2 (see `extern/scintilla/License.txt`).

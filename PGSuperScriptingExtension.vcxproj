@@ -90,7 +90,7 @@
     </ResourceCompile>
     <Link>
       <ModuleDefinitionFile>.\PGSuperScriptingExtension.def</ModuleDefinitionFile>
-      <GenerateDebugInformation>DebugFastLink</GenerateDebugInformation>
+      <GenerateDebugInformation>DebugFull</GenerateDebugInformation>
       <SubSystem>Windows</SubSystem>
       <TargetMachine>MachineX64</TargetMachine>
       <AdditionalLibraryDirectories>$(ARPDIR)\BridgeLink\RegFreeCOM\$(Platform)\$(Configuration);$(BOOSTDIR)\stage\lib;$(PYTHONDIR)\libs</AdditionalLibraryDirectories>
@@ -140,7 +140,7 @@ xcopy /y/d $(ProjectDir)Scripting.Manifest.PGSuper $(ARPDIR)\BridgeLink\RegFreeC
     </ResourceCompile>
     <Link>
       <ModuleDefinitionFile>.\PGSuperScriptingExtension.def</ModuleDefinitionFile>
-      <GenerateDebugInformation>DebugFastLink</GenerateDebugInformation>
+      <GenerateDebugInformation>DebugFull</GenerateDebugInformation>
       <SubSystem>Windows</SubSystem>
       <OptimizeReferences>true</OptimizeReferences>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>

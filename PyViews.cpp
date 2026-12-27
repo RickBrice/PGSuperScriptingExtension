@@ -21,7 +21,7 @@ static char THIS_FILE[] = __FILE__;
 void CPyViews::Init(std::weak_ptr<WBFL::EAF::Broker> pBroker)
 {
    m_pBroker = pBroker;
-   m_pViews = GetBroker()->GetInterface<IViews>(IID_IViews); // can't use GET_IFACE because it will create a local variable that goes out of scope
+   m_pViews = GetBroker()->FindInterface<IViews>(IID_IViews); // can't use GET_IFACE because it will create a local variable that goes out of scope
 }
 
 void CPyViews::Reset()

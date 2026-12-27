@@ -4,7 +4,7 @@
 void CPyBridge::Init(std::weak_ptr<WBFL::EAF::Broker> pBroker)
 {
    auto broker = pBroker.lock();
-   m_pBridge = broker->GetInterface<IBridge>(IID_IBridge);
+   m_pBridge = broker->FindInterface<IBridge>(IID_IBridge);
 }
 
 void CPyBridge::Reset()

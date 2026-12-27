@@ -6,7 +6,7 @@
 #include "PyEditorFrame.h"
 #include "PyEditorView.h"
 
-#include <Python.h>
+#include <boost/python/detail/wrap_python.hpp> // Python.h, with the release library of Python also in Debug
 #include "ScintillaDocView.h"
 #include "dllmain.h" // for CExtensionApp
 

@@ -4,7 +4,7 @@
 void CPyLimits::Init(std::weak_ptr<WBFL::EAF::Broker> pBroker)
 {
    auto broker = pBroker.lock();
-   m_pLimits = broker->GetInterface<ILimits>(IID_ILimits);
+   m_pLimits = broker->FindInterface<ILimits>(IID_ILimits);
 }
 
 void CPyLimits::Reset()

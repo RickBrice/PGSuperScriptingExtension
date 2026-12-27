@@ -4,7 +4,7 @@
 void CPyMomentCapacity::Init(std::weak_ptr<WBFL::EAF::Broker> pBroker)
 {
    auto broker = pBroker.lock();
-   m_pMomentCapacity = broker->GetInterface<IMomentCapacity>(IID_IMomentCapacity);
+   m_pMomentCapacity = broker->FindInterface<IMomentCapacity>(IID_IMomentCapacity);
 }
 
 void CPyMomentCapacity::Reset()

@@ -4,7 +4,7 @@
 void CPyGraphManager::Init(std::weak_ptr<WBFL::EAF::Broker> pBroker)
 {
    auto broker = pBroker.lock();
-   m_pGraphManager = broker->GetInterface<IEAFGraphManager>(IID_IEAFGraphManager);
+   m_pGraphManager = broker->FindInterface<IEAFGraphManager>(IID_IEAFGraphManager);
 }
 
 void CPyGraphManager::Reset()

@@ -4,7 +4,7 @@
 void CPyReportManager::Init(std::weak_ptr<WBFL::EAF::Broker> pBroker)
 {
    auto broker = pBroker.lock();
-   m_pReportManager = broker->GetInterface<IEAFReportManager>(IID_IEAFReportManager);
+   m_pReportManager = broker->FindInterface<IEAFReportManager>(IID_IEAFReportManager);
 }
 
 void CPyReportManager::Reset()

@@ -4,7 +4,7 @@
 void CPyLossParameters::Init(std::weak_ptr<WBFL::EAF::Broker> pBroker)
 {
    auto broker = pBroker.lock();
-   m_pLossParameters = broker->GetInterface<ILossParameters>(IID_ILossParameters);
+   m_pLossParameters = broker->FindInterface<ILossParameters>(IID_ILossParameters);
 }
 
 void CPyLossParameters::Reset()

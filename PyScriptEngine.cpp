@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "PyScriptEngine.h"
 
-#include <Python.h>
+#include <boost/python/detail/wrap_python.hpp> // Python.h, with the release library of Python also in Debug
 
 #ifdef _DEBUG
 #define new DEBUG_NEW

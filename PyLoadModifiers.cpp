@@ -4,7 +4,7 @@
 void CPyLoadModifiers::Init(std::weak_ptr<WBFL::EAF::Broker> pBroker)
 {
    auto broker = pBroker.lock();
-   m_pLoadModifiers = broker->GetInterface<ILoadModifiers>(IID_ILoadModifiers);
+   m_pLoadModifiers = broker->FindInterface<ILoadModifiers>(IID_ILoadModifiers);
 }
 
 void CPyLoadModifiers::Reset()

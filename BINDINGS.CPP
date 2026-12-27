@@ -4,7 +4,7 @@
 void CPyPGSuper::Init(std::weak_ptr<WBFL::EAF::Broker> pBroker)
 {
    auto broker = pBroker.lock();
-   m_pVersionInfo = broker->GetInterface<IVersionInfo>(IID_IVersionInfo);
+   m_pVersionInfo = broker->FindInterface<IVersionInfo>(IID_IVersionInfo);
 
    m_Properties.Init(pBroker);
    m_Environment.Init(pBroker);

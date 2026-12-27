@@ -53,10 +53,7 @@
 #include <afxdlgs.h>
 #include <afxwin.h>
 
-#if defined _DEBUG
-#define BOOST_DEBUG_PYTHON
-#define BOOST_LINKING_PYTHON
-#endif
+// Debug builds use Python's release library too: BOOST_DEBUG_PYTHON, which needs python3xx_d.lib, isn't defined
 
 #include <boost\python.hpp>
 

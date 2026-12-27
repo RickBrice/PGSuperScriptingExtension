@@ -4,7 +4,7 @@
 void CPyEnvironment::Init(std::weak_ptr<WBFL::EAF::Broker> pBroker)
 {
    auto broker = pBroker.lock();
-   m_pEnvironment = broker->GetInterface<IEnvironment>(IID_IEnvironment);
+   m_pEnvironment = broker->FindInterface<IEnvironment>(IID_IEnvironment);
 }
 
 void CPyEnvironment::Reset()

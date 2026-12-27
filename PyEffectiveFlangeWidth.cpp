@@ -4,7 +4,7 @@
 void CPyEffectiveFlangeWidth::Init(std::weak_ptr<WBFL::EAF::Broker> pBroker)
 {
    auto broker = pBroker.lock();
-   m_pEffectiveFlangeWidth = broker->GetInterface<IEffectiveFlangeWidth>(IID_IEffectiveFlangeWidth);
+   m_pEffectiveFlangeWidth = broker->FindInterface<IEffectiveFlangeWidth>(IID_IEffectiveFlangeWidth);
 }
 
 void CPyEffectiveFlangeWidth::Reset()

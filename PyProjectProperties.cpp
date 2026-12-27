@@ -4,7 +4,7 @@
 void CPyProjectProperties::Init(std::weak_ptr<WBFL::EAF::Broker> pBroker)
 {
    auto broker = pBroker.lock();
-   m_pProjectProperties = broker->GetInterface<IProjectProperties>(IID_IProjectProperties);
+   m_pProjectProperties = broker->FindInterface<IProjectProperties>(IID_IProjectProperties);
 }
 
 void CPyProjectProperties::Reset()

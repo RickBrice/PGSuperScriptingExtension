@@ -4,7 +4,7 @@
 void CPyRoadway::Init(std::weak_ptr<WBFL::EAF::Broker> pBroker)
 {
    auto broker = pBroker.lock();
-   m_pAlignment = broker->GetInterface<IRoadwayData>(IID_IRoadwayData);
+   m_pAlignment = broker->FindInterface<IRoadwayData>(IID_IRoadwayData);
 }
 
 void CPyRoadway::Reset()

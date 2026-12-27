@@ -4,7 +4,7 @@
 void CPyPointOfInterest::Init(std::weak_ptr<WBFL::EAF::Broker> pBroker)
 {
    auto broker = pBroker.lock();
-   m_pPoi = broker->GetInterface<IPointOfInterest>(IID_IPointOfInterest);
+   m_pPoi = broker->FindInterface<IPointOfInterest>(IID_IPointOfInterest);
 }
 
 void CPyPointOfInterest::Reset()

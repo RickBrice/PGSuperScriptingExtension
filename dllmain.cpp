@@ -20,6 +20,9 @@
 #include <IFace\AnalysisResults.h>
 #include <IFace\Bridge.h>
 #include "Scripting.h"
+#include <EAF\EAFApp.h>
+#include <EAF\EAFUtilities.h>
+#include <psgLib\psgLib.h>
 
 
 #include "PyEditorDocTemplate.h"
@@ -56,6 +59,12 @@ CPyPGSuper& GetApp()
    return pApp->m_pyPGSuper;  
 }
 
+// Library entries of the projects that are opened from now on. Returns the choice from before.
+LibraryConflictChoice SetLibraryConflicts(LibraryConflictChoice choice)
+{
+   return psglibSetLibraryConflictChoice(EAFGetApp()->GetNotificationService(), choice);
+}
+
 inline GroupIndexType AllGroups() { return ALL_GROUPS; }
 inline GirderIndexType AllGirders() { return ALL_GIRDERS; }
 inline SegmentIndexType AllSegments() { return ALL_SEGMENTS; }
@@ -68,9 +77,17 @@ BOOST_PYTHON_MODULE(BridgeLink)
 {
    using namespace boost::python;
 
-   register_exception_translator<CXUnwind*>(handle_unwind_exception);
+   register_exception_translator<CXUnwind*>(static_cast<void (*)(CXUnwind*)>(handle_unwind_exception));
+   register_exception_translator<WBFL::EAF::XUnwind>(static_cast<void (*)(const WBFL::EAF::XUnwind&)>(handle_unwind_exception));
 
    def("GetPGSuper", GetApp, return_value_policy<reference_existing_object>());
+
+   enum_<LibraryConflictChoice>("LibraryConflicts")
+      .value("Ask", LibraryConflictChoice::Ask)
+      .value("KeepProject", LibraryConflictChoice::KeepProject)
+      .value("UseMaster", LibraryConflictChoice::UseMaster)
+      ;
+   def("SetLibraryConflicts", SetLibraryConflicts);
 
    export_pgsuper_types();
    export_view_types();

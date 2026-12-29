@@ -10,3 +10,10 @@ void handle_unwind_exception(CXUnwind* pException)
    //PyErr_Print();
    //throw pException;
 }
+
+void handle_unwind_exception(const WBFL::EAF::XUnwind& e)
+{
+   USES_CONVERSION;
+   // The message is for the user. Without this, Python would get the text of std::exception, which is for the log.
+   PyErr_SetString(PyExc_RuntimeError, T2A(e.GetUserMessage().c_str()));
+}

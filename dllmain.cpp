@@ -78,6 +78,7 @@ BOOST_PYTHON_MODULE(BridgeLink)
    using namespace boost::python;
 
    register_exception_translator<CXUnwind*>(static_cast<void (*)(CXUnwind*)>(handle_unwind_exception));
+   register_exception_translator<WBFL::EAF::XShutDown>(handle_shutdown_exception);
    register_exception_translator<WBFL::EAF::XUnwind>(static_cast<void (*)(const WBFL::EAF::XUnwind&)>(handle_unwind_exception));
 
    def("GetPGSuper", GetApp, return_value_policy<reference_existing_object>());
@@ -324,7 +325,13 @@ BOOST_PYTHON_MODULE(BridgeLink)
       .def("SetFinalLosses", &CPyLossParameters::SetFinalLosses)
    ;
 
+   class_<CPyEdit, std::shared_ptr<CPyEdit>, boost::noncopyable>("Edit", no_init)
+      .def("__enter__", &CPyEdit::Enter)
+      .def("__exit__", &CPyEdit::Exit)
+      ;
+
    class_<CPyPGSuper>("PGSuper")
+      .def("Edit", &CPyPGSuper::Edit) // with pgsuper.Edit("name"):
       .add_property("VersionString", &CPyPGSuper::GetVersionString)
       .add_property("VersionStringWithBuildNumber", &CPyPGSuper::GetVersionStringWithBuildNumber)
       .add_property("Version", &CPyPGSuper::GetVersion)

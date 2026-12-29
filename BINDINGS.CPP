@@ -3,6 +3,7 @@
 
 void CPyPGSuper::Init(std::weak_ptr<WBFL::EAF::Broker> pBroker)
 {
+   m_pBroker = pBroker;
    auto broker = pBroker.lock();
    m_pVersionInfo = broker->FindInterface<IVersionInfo>(IID_IVersionInfo);
 
@@ -30,6 +31,7 @@ void CPyPGSuper::Init(std::weak_ptr<WBFL::EAF::Broker> pBroker)
 
 void CPyPGSuper::Reset()
 {
+   m_pBroker.reset();
    m_Properties.Reset();
    m_Environment.Reset();
    m_Roadway.Reset();
@@ -108,6 +110,11 @@ CPyReportManager CPyPGSuper::Reports()
 CPyLoadModifiers CPyPGSuper::LoadModifiers()
 {
    return m_LoadModifiers;
+}
+
+std::shared_ptr<CPyEdit> CPyPGSuper::Edit(const std::string& name)
+{
+   return std::make_shared<CPyEdit>(m_pBroker, name);
 }
 
 CPyBridge CPyPGSuper::Bridge()

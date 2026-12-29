@@ -23,6 +23,23 @@ The build puts `PGSuperScriptingExtension.dll` and `Scripting.Manifest.PGSuper` 
 
 `python313.dll` must be on the `PATH`. Without it, the extension can't be loaded.
 
+### Several changes as one edit
+
+Every change of the project is an edit: it is checked, and it is a step in the Undo list. `Edit` makes one edit of several changes:
+
+```python
+pgsuper = BridgeLink.GetPGSuper()
+with pgsuper.Edit("Ignore creep and shrinkage"):
+    pgsuper.LossParameters.SetIgnoreCreepEffects(True)
+    pgsuper.LossParameters.SetIgnoreShrinkageEffects(True)
+```
+
+- The project is checked at the end of the block, so the changes can be made in any order.
+- If the project refuses the result, or the script raises an exception in the block, all of the changes are put back.
+- Results that are read inside the block are from before the edit.
+
+A change or a calculation that isn't possible raises a `RuntimeError` with the message that a user would get. `Edit` was compiled, but not run, because of the problem below.
+
 ### Library entries that differ from the master library
 
 PGSuper asks the user what to do if a project and the master library have an entry with the same name and other values. A script makes that choice before it opens a project:

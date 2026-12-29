@@ -15,6 +15,7 @@
 #include "PyMomentCapacity.h"
 
 #include <IFace\VersionInfo.h>
+#include "PyEdit.h"
 
 
 class CPyPGSuper
@@ -28,6 +29,9 @@ public:
 
    std::string GetVersion() const;
    std::string GetVersionWithBuildNumber() const;
+
+   /// Several changes as one step in the Undo list. See CPyEdit
+   std::shared_ptr<CPyEdit> Edit(const std::string& name);
 
    CPyProjectProperties Properties();
    CPyEnvironment Environment();
@@ -44,6 +48,7 @@ public:
    CPyMomentCapacity MomentCapacity();
 
 private:
+   std::weak_ptr<WBFL::EAF::Broker> m_pBroker;
    std::weak_ptr<IVersionInfo> m_pVersionInfo;
 
    CPyProjectProperties m_Properties;

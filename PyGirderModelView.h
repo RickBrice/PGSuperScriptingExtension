@@ -13,7 +13,7 @@ public:
    const CGirderKey& GetGirder() const;
    void SelectGirder(const CGirderKey& girderKey);
    EventIndexType GetEvent() const;
-   bool SetEvent(EventIndexType eventIdx);
+   void SetEvent(EventIndexType eventIdx);
    Float64 GetCutLocation() const;
    void CutAt(Float64 Xg);
    void CutAtNext();

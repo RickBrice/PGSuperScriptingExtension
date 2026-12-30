@@ -38,9 +38,9 @@ EventIndexType CPyGirderModelView::GetEvent() const
    return m_pMyViewController->GetEvent();
 }
 
-bool CPyGirderModelView::SetEvent(EventIndexType eventIdx)
+void CPyGirderModelView::SetEvent(EventIndexType eventIdx)
 {
-   return m_pMyViewController->SetEvent(eventIdx);
+   m_pMyViewController->SetEvent(eventIdx);
 }
 
 Float64 CPyGirderModelView::GetCutLocation() const

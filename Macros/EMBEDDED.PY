@@ -1,5 +1,5 @@
 import code
 ic = code.InteractiveConsole()
-ic.runcode("import BridgeLink")
-ic.runcode("pgsuper = BridgeLink.GetPGSuper()")
+ic.runcode("import bridgelink")
+ic.runcode("pgsuper = bridgelink.get_pgsuper()")
 ic.interact()

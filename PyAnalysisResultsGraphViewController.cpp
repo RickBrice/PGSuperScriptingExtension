@@ -15,194 +15,173 @@ void CPyAnalysisResultsGraphViewController::Init(const std::shared_ptr<IAnalysis
 
 void CPyAnalysisResultsGraphViewController::SetGraphMode(IAnalysisResultsGraphViewController::GraphMode mode)
 {
-   m_pMyViewController->SetGraphMode(mode);
+   Open(m_pMyViewController)->SetGraphMode(mode);
 }
 
 IAnalysisResultsGraphViewController::GraphMode CPyAnalysisResultsGraphViewController::GetGraphMode() const
 {
-   return m_pMyViewController->GetGraphMode();
+   return Open(m_pMyViewController)->GetGraphMode();
 }
 
 const CGirderKey& CPyAnalysisResultsGraphViewController::GetGirder() const
 {
-   return m_pMyViewController->GetGirder();
+   return Open(m_pMyViewController)->GetGirder();
 }
 
 void CPyAnalysisResultsGraphViewController::SelectGirder(const CGirderKey& girderKey)
 {
-   m_pMyViewController->SelectGirder(girderKey);
+   Open(m_pMyViewController)->SelectGirder(girderKey);
 }
 
 void CPyAnalysisResultsGraphViewController::SetResultsType(ResultsType resultsType)
 {
-   m_pMyViewController->SetResultsType(resultsType);
+   Open(m_pMyViewController)->SetResultsType(resultsType);
 }
 
 ResultsType CPyAnalysisResultsGraphViewController::GetResultsType() const
 {
-   return m_pMyViewController->GetResultsType();
+   return Open(m_pMyViewController)->GetResultsType();
 }
 
 std::vector<ActionType> CPyAnalysisResultsGraphViewController::GetActionTypes() const
 {
-   return m_pMyViewController->GetActionTypes();
+   return Open(m_pMyViewController)->GetActionTypes();
 }
 
-boost::python::str CPyAnalysisResultsGraphViewController::GetActionName(ActionType action) const
+std::_tstring CPyAnalysisResultsGraphViewController::GetActionName(ActionType action) const
 {
-   USES_CONVERSION;
-   const char* pstrName = T2A(m_pMyViewController->GetActionName(action));
-   boost::python::str strName(pstrName);
-   return strName;
+   return Open(m_pMyViewController)->GetActionName(action);
 }
 
 void CPyAnalysisResultsGraphViewController::SetActionType(ActionType actionType)
 {
-   m_pMyViewController->SetActionType(actionType);
+   Open(m_pMyViewController)->SetActionType(actionType);
 }
 
 ActionType CPyAnalysisResultsGraphViewController::GetActionType() const
 {
-   return m_pMyViewController->GetActionType();
+   return Open(m_pMyViewController)->GetActionType();
 }
 
 void CPyAnalysisResultsGraphViewController::SetAnalysisType(pgsTypes::AnalysisType analysisType)
 {
-   m_pMyViewController->SetAnalysisType(analysisType);
+   Open(m_pMyViewController)->SetAnalysisType(analysisType);
 }
 
 pgsTypes::AnalysisType CPyAnalysisResultsGraphViewController::GetAnalysisType() const
 {
-   return m_pMyViewController->GetAnalysisType();
+   return Open(m_pMyViewController)->GetAnalysisType();
 }
 
 void CPyAnalysisResultsGraphViewController::SelectStressLocation(pgsTypes::StressLocation location, bool bSelect)
 {
-   m_pMyViewController->SelectStressLocation(location, bSelect);
+   Open(m_pMyViewController)->SelectStressLocation(location, bSelect);
 }
 
 bool CPyAnalysisResultsGraphViewController::IsStressLocationSelected(pgsTypes::StressLocation location) const
 {
-   return m_pMyViewController->IsStressLocationSelected(location);
+   return Open(m_pMyViewController)->IsStressLocationSelected(location);
 }
 
 IndexType CPyAnalysisResultsGraphViewController::GetGraphTypeCount() const
 {
-   return m_pMyViewController->GetGraphTypeCount();
+   return Open(m_pMyViewController)->GetGraphTypeCount();
 }
 
-boost::python::str CPyAnalysisResultsGraphViewController::GetGraphType(IndexType idx) const
+std::_tstring CPyAnalysisResultsGraphViewController::GetGraphType(IndexType idx) const
 {
-   USES_CONVERSION;
-   const char* pstrName = T2A(m_pMyViewController->GetGraphType(idx));
-   boost::python::str strName(pstrName);
-   return strName;
+   return std::_tstring(Open(m_pMyViewController)->GetGraphType(idx).GetString());
 }
 
 void CPyAnalysisResultsGraphViewController::SelectGraphTypeByIndex(IndexType idx)
 {
-   m_pMyViewController->SelectGraphType(idx);
+   Open(m_pMyViewController)->SelectGraphType(idx);
 }
 
-void CPyAnalysisResultsGraphViewController::SelectGraphTypeByName(LPCSTR lpszType)
+void CPyAnalysisResultsGraphViewController::SelectGraphTypeByName(const std::_tstring& strType)
 {
-   USES_CONVERSION;
-   m_pMyViewController->SelectGraphType(A2T(lpszType));
+   Open(m_pMyViewController)->SelectGraphType(strType.c_str());
 }
 
 IndexType CPyAnalysisResultsGraphViewController::GetGraphCount() const
 {
-   return m_pMyViewController->GetGraphCount();
+   return Open(m_pMyViewController)->GetGraphCount();
 }
 
 IndexType CPyAnalysisResultsGraphViewController::GetSelectedGraphCount() const
 {
-   return m_pMyViewController->GetSelectedGraphCount();
+   return Open(m_pMyViewController)->GetSelectedGraphCount();
 }
 
-boost::python::list CPyAnalysisResultsGraphViewController::GetSelectedGraphs() const
+std::vector<IndexType> CPyAnalysisResultsGraphViewController::GetSelectedGraphs() const
 {
-   boost::python::list list;
-   std::vector<IndexType> vSelectedGraphs = m_pMyViewController->GetSelectedGraphs();
-   std::for_each(vSelectedGraphs.cbegin(), vSelectedGraphs.cend(), [&list](const auto& index) {list.append(index);});
-   return list;
+   return Open(m_pMyViewController)->GetSelectedGraphs();
 }
 
-boost::python::str CPyAnalysisResultsGraphViewController::GetGraphName(IndexType graphIdx) const
+std::_tstring CPyAnalysisResultsGraphViewController::GetGraphName(IndexType graphIdx) const
 {
-   USES_CONVERSION;
-   const char* pstrName = T2A(m_pMyViewController->GetGraphName(graphIdx));
-   boost::python::str strGraphName(pstrName);
-   return strGraphName;
+   return std::_tstring(Open(m_pMyViewController)->GetGraphName(graphIdx).GetString());
 }
 
 void CPyAnalysisResultsGraphViewController::SelectGraphByIndex(IndexType graphIdx)
 {
-   m_pMyViewController->SelectGraph(graphIdx);
+   Open(m_pMyViewController)->SelectGraph(graphIdx);
 }
 
-void CPyAnalysisResultsGraphViewController::SelectGraphByName(LPCSTR lpszGraphName)
+void CPyAnalysisResultsGraphViewController::SelectGraphByName(const std::_tstring& strGraphName)
 {
-   USES_CONVERSION;
-   m_pMyViewController->SelectGraph(A2T(lpszGraphName));
+   Open(m_pMyViewController)->SelectGraph(strGraphName.c_str());
 }
 
-void CPyAnalysisResultsGraphViewController::SelectGraphsByIndex(const boost::python::list& lGraphs)
+void CPyAnalysisResultsGraphViewController::SelectGraphsByIndex(const std::vector<IndexType>& vGraphs)
 {
-   boost::python::stl_input_iterator<IndexType> begin(lGraphs), end;
-   std::vector<IndexType> vGraphs(begin, end);
-   m_pMyViewController->SelectGraphs(vGraphs);
+   Open(m_pMyViewController)->SelectGraphs(vGraphs);
 }
 
-void CPyAnalysisResultsGraphViewController::SelectGraphsByName(const boost::python::list& lGraphs)
+void CPyAnalysisResultsGraphViewController::SelectGraphsByName(const std::vector<std::_tstring>& vGraphNames)
 {
-   boost::python::stl_input_iterator<const char*> begin(lGraphs), end;
-   std::vector<CString> vGraphs(begin, end);
-   m_pMyViewController->SelectGraphs(vGraphs);
+   std::vector<CString> vGraphs;
+   for (const auto& name : vGraphNames) vGraphs.emplace_back(name.c_str());
+   Open(m_pMyViewController)->SelectGraphs(vGraphs);
 }
 
 void CPyAnalysisResultsGraphViewController::SetIncludeElevationAdjustment(bool bInclude)
 {
-   m_pMyViewController->IncludeElevationAdjustment(bInclude);
+   Open(m_pMyViewController)->IncludeElevationAdjustment(bInclude);
 }
 
 bool CPyAnalysisResultsGraphViewController::GetIncludeElevationAdjustment() const
 {
-   return m_pMyViewController->IncludeElevationAdjustment();
+   return Open(m_pMyViewController)->IncludeElevationAdjustment();
 }
 
 void CPyAnalysisResultsGraphViewController::SetIncludeUnrecoverableDefl(bool bInclude)
 {
-   m_pMyViewController->IncludeUnrecoverableDefl(bInclude);
+   Open(m_pMyViewController)->IncludeUnrecoverableDefl(bInclude);
 }
 
 bool CPyAnalysisResultsGraphViewController::GetIncludeUnrecoverableDefl() const
 {
-   return m_pMyViewController->IncludeUnrecoverableDefl();
+   return Open(m_pMyViewController)->IncludeUnrecoverableDefl();
 }
 
 void CPyAnalysisResultsGraphViewController::SetShowGrid(bool bShow)
 {
-   m_pMyViewController->ShowGrid(bShow);
+   Open(m_pMyViewController)->ShowGrid(bShow);
 }
 
 bool CPyAnalysisResultsGraphViewController::GetShowGrid() const
 {
-   return m_pMyViewController->ShowGrid();
+   return Open(m_pMyViewController)->ShowGrid();
 }
 
 void CPyAnalysisResultsGraphViewController::SetShowGirder(bool bShow)
 {
-   m_pMyViewController->ShowGirder(bShow);
+   Open(m_pMyViewController)->ShowGirder(bShow);
 }
 
 bool CPyAnalysisResultsGraphViewController::GetShowGirder() const
 {
-   return m_pMyViewController->ShowGirder();
+   return Open(m_pMyViewController)->ShowGirder();
 }
 
-CPyAnalysisResultsGraphViewController* CPyAnalysisResultsGraphViewController::GetGraphController(CPyViewControllerBase* pController)
-{
-   auto pMyController = static_cast<CPyAnalysisResultsGraphViewController*>(pController);
-   return pMyController;
-}

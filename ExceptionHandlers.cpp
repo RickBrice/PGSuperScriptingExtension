@@ -2,26 +2,41 @@
 #include "ExceptionHandlers.h"
 #include <EAF\EAFUIBoundary.h>
 
-void handle_unwind_exception(CXUnwind* pException)
+namespace
 {
-   USES_CONVERSION;
-   std::_tstring strMsg;
-   pException->GetErrorMessage(&strMsg);
-   PyErr_SetString(PyExc_RuntimeError, T2A(strMsg.c_str()));
-   //PyErr_Print();
-   //throw pException;
+   void RaiseRuntimeError(const std::_tstring& userMessage)
+   {
+      // The application didn't write a message for every error. The program's own windows use a general one then, too
+      py::set_error(PyExc_RuntimeError, py::cast(userMessage.empty() ? std::_tstring(_T("The program can't do this. The log has the details.")) : userMessage));
+   }
 }
 
-void handle_unwind_exception(const WBFL::EAF::XUnwind& e)
+void register_exception_translators()
 {
-   USES_CONVERSION;
-   // The message is for the user. Without this, Python would get the text of std::exception, which is for the log.
-   PyErr_SetString(PyExc_RuntimeError, T2A(e.GetUserMessage().c_str()));
-}
-
-void handle_shutdown_exception(const WBFL::EAF::XShutDown& e)
-{
-   USES_CONVERSION;
-   WBFL::EAF::UI::ReportException(std::current_exception(), _T("Python script"));
-   PyErr_SetString(PyExc_RuntimeError, T2A(e.GetUserMessage().c_str()));
+   // The translator is local to this module, because pybind11 tries local translators before the shared ones. The wbfl package
+   // (pyWBFL) shares a translator for WBFL::System::XBase, the base class of XUnwind and XShutDown. If that one came first, the
+   // user's message would be lost, and the program would go on after an XShutDown.
+   py::register_local_exception_translator([](std::exception_ptr p)
+      {
+         try
+         {
+            if (p) std::rethrow_exception(p);
+         }
+         catch (CXUnwind* pException)
+         {
+            std::_tstring strMsg;
+            pException->GetErrorMessage(&strMsg);
+            pException->Delete();
+            RaiseRuntimeError(strMsg);
+         }
+         catch (const WBFL::EAF::XShutDown& e)
+         {
+            WBFL::EAF::UI::ReportException(p, _T("Python script"));
+            RaiseRuntimeError(e.GetUserMessage());
+         }
+         catch (const WBFL::EAF::XUnwind& e)
+         {
+            RaiseRuntimeError(e.GetUserMessage());
+         }
+      });
 }

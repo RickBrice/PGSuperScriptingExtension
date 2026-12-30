@@ -2,35 +2,34 @@
 # This script creates all graph combinations for the effective prestress graph
 ###################################
 
-import BridgeLink
+import bridgelink
 
-pgsuper = BridgeLink.GetPGSuper()
+pgsuper = bridgelink.get_pgsuper()
 
-graph_controller = pgsuper.Views.CreateGraphViewByName("Effective Prestress")
-effective_prestress_graph = BridgeLink.EffectivePrestressGraph.GetGraphController(graph_controller)
+effective_prestress_graph = pgsuper.views.create_graph_view_by_name("Effective Prestress")
 
-graph_modes = [BridgeLink.EffectivePrestressGraphMode.Force,BridgeLink.EffectivePrestressGraphMode.Stress]
-strand_types = [BridgeLink.EffectivePrestressStrandType.Permanent,BridgeLink.EffectivePrestressStrandType.Temporary]
+graph_modes = [bridgelink.EffectivePrestressGraphMode.FORCE,bridgelink.EffectivePrestressGraphMode.STRESS]
+strand_types = [bridgelink.EffectivePrestressStrandType.PERMANENT,bridgelink.EffectivePrestressStrandType.TEMPORARY]
 
-minInterval = effective_prestress_graph.GetMinimumInterval()
-maxInterval = effective_prestress_graph.GetMaximumInterval()
+minInterval = effective_prestress_graph.minimum_interval
+maxInterval = effective_prestress_graph.maximum_interval
 intervals = list(range(minInterval,maxInterval+1))
 
-effective_prestress_graph.SelectIntervals(intervals)
+effective_prestress_graph.selected_intervals = intervals
 
-effective_prestress_graph.ShowGrid = False
-effective_prestress_graph.ShowGirder = False
+effective_prestress_graph.show_grid = False
+effective_prestress_graph.show_girder = False
 
-nGroups = pgsuper.Bridge.GetGirderGroupCount();
+nGroups = pgsuper.bridge.girder_group_count;
 for group in range(0,nGroups):
-   nGirders = pgsuper.Bridge.GetGirderCount(group)
+   nGirders = pgsuper.bridge.get_girder_count(group)
    for girder in range(0,nGirders):
-         girderKey = BridgeLink.GirderKey(group,girder)
-         effective_prestress_graph.SelectGirder(girderKey)
+         girderKey = bridgelink.GirderKey(group,girder)
+         effective_prestress_graph.select_girder(girderKey)
          for strand in strand_types:
-            effective_prestress_graph.StrandType = strand
+            effective_prestress_graph.strand_type = strand
             for mode in graph_modes:
-               effective_prestress_graph.Mode = mode
+               effective_prestress_graph.mode = mode
 
-effective_prestress_graph.ShowGrid = True
-effective_prestress_graph.ShowGirder = True
+effective_prestress_graph.show_grid = True
+effective_prestress_graph.show_girder = True

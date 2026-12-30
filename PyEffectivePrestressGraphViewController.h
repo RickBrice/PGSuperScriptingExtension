@@ -4,7 +4,6 @@
 #include <EAF\EAFViewController.h>
 #include <Graphs\EffectivePrestressGraphViewController.h>
 
-#include <boost\python\list.hpp>
 
 class CPyEffectivePrestressGraphViewController : public CPyViewControllerBase
 {
@@ -16,8 +15,8 @@ public:
 
    void SelectInterval(IntervalIndexType intervalIdx);
 
-   void SelectIntervals(const boost::python::list& listIntervals);
-   boost::python::list GetSelectedIntervals() const;
+   void SelectIntervals(const std::vector<IntervalIndexType>& vIntervals);
+   std::vector<IntervalIndexType> GetSelectedIntervals() const;
 
    const CGirderKey& GetGirder() const;
    void SelectGirder(const CGirderKey& girderKey);
@@ -39,7 +38,6 @@ public:
    void SetShowGirder(bool bShow);
    bool GetShowGirder() const;
 
-   static CPyEffectivePrestressGraphViewController* GetGraphController(CPyViewControllerBase* pController);
 
 private:
    std::shared_ptr<IEffectivePrestressGraphViewController> m_pMyViewController;

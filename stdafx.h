@@ -53,8 +53,15 @@
 #include <afxdlgs.h>
 #include <afxwin.h>
 
-// Debug builds use Python's release library too: BOOST_DEBUG_PYTHON, which needs python3xx_d.lib, isn't defined
+// pybind11 includes Python.h. Include it here, and nowhere include Python.h directly:
+// pybind11 makes Debug builds use the release Python library (python3XX.lib), so no
+// debug build of Python is needed.
+#include <pybind11/embed.h>
+#include <pybind11/stl.h>
+#include <pybind11/native_enum.h>
+#include <pybind11/operators.h>
+namespace py = pybind11;
 
-#include <boost\python.hpp>
+#include "PyLock.h" // Lock(): weak_ptr access that raises a Python error instead of crashing
 
 #include <Scintilla.h>

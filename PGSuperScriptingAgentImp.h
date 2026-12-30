@@ -31,7 +31,6 @@
 #include "Scripting.h"
 #include "MacroDlg.h"
 
-#include "Console.h"
 
 #include "PyEditorDoc.h"
 #include "PyEditorFrame.h"
@@ -51,7 +50,6 @@ public:
    void Reset();
 
    afx_msg void OnMacros();
-   afx_msg void OnInteractive();
    afx_msg void OnShowConsole();
    afx_msg void OnUpdateShowConsole(CCmdUI *pCmdUI);
 
@@ -91,7 +89,9 @@ public:
    void RegisterViews();
    void UnregisterViews();
 
-   CConsole m_Console;
+   long m_ConsoleViewKey = -1; // Python Console view
+   void ShowConsoleView();
+
    CPyScriptEngine ScriptEngine;
 
    void EditScript(LPCTSTR lpszScriptFile);

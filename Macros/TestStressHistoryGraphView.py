@@ -2,33 +2,32 @@
 # This script creates all graph combinations for the stress history graph
 ###################################
 
-import BridgeLink
+import bridgelink
 
-pgsuper = BridgeLink.GetPGSuper()
+pgsuper = bridgelink.get_pgsuper()
 
-graph_controller = pgsuper.Views.CreateGraphViewByName("Stress History")
-stress_history_graph = BridgeLink.StressHistoryGraph.GetGraphController(graph_controller)
-xaxis_types = [BridgeLink.StressHistoryXAxis.TimeLinear,BridgeLink.StressHistoryXAxis.TimeLog,BridgeLink.StressHistoryXAxis.Interval]
+stress_history_graph = pgsuper.views.create_graph_view_by_name("Stress History")
+xaxis_types = [bridgelink.StressHistoryXAxis.TIME_LINEAR,bridgelink.StressHistoryXAxis.TIME_LOG,bridgelink.StressHistoryXAxis.INTERVAL]
 
-stress_history_graph.ShowGrid = False
+stress_history_graph.show_grid = False
 
-nSpans = pgsuper.Bridge.GetSpanCount();
+nSpans = pgsuper.bridge.span_count;
 for span in range(0,nSpans):
-   nGirders = pgsuper.Bridge.GetGirderCountBySpan(span)
+   nGirders = pgsuper.bridge.get_girder_count_by_span(span)
    for girder in range(0,nGirders):
-      spanKey = BridgeLink.SpanKey(span,girder)
-      points_of_interest = pgsuper.PointOfInterest.GetSpanPointsOfInterest(spanKey)
+      spanKey = bridgelink.SpanKey(span,girder)
+      points_of_interest = pgsuper.points_of_interest.get_span_points_of_interest(spanKey)
       for poi in points_of_interest:
-         stress_history_graph.SelectLocation(poi)
+         stress_history_graph.select_location(poi)
          for xaxis in xaxis_types:
-           stress_history_graph.XAxis = xaxis
-           stress_history_graph.SelectStressLocation(BridgeLink.StressLocation.TopDeck,True)
-           stress_history_graph.SelectStressLocation(BridgeLink.StressLocation.BottomDeck,True)
-           stress_history_graph.SelectStressLocation(BridgeLink.StressLocation.TopGirder,True)
-           stress_history_graph.SelectStressLocation(BridgeLink.StressLocation.BottomGirder,True)
-           stress_history_graph.SelectStressLocation(BridgeLink.StressLocation.TopDeck,False)
-           stress_history_graph.SelectStressLocation(BridgeLink.StressLocation.BottomDeck,False)
-           stress_history_graph.SelectStressLocation(BridgeLink.StressLocation.TopGirder,False)
-           stress_history_graph.SelectStressLocation(BridgeLink.StressLocation.BottomGirder,False)
+           stress_history_graph.x_axis = xaxis
+           stress_history_graph.select_stress_location(bridgelink.StressLocation.TOP_DECK,True)
+           stress_history_graph.select_stress_location(bridgelink.StressLocation.BOTTOM_DECK,True)
+           stress_history_graph.select_stress_location(bridgelink.StressLocation.TOP_GIRDER,True)
+           stress_history_graph.select_stress_location(bridgelink.StressLocation.BOTTOM_GIRDER,True)
+           stress_history_graph.select_stress_location(bridgelink.StressLocation.TOP_DECK,False)
+           stress_history_graph.select_stress_location(bridgelink.StressLocation.BOTTOM_DECK,False)
+           stress_history_graph.select_stress_location(bridgelink.StressLocation.TOP_GIRDER,False)
+           stress_history_graph.select_stress_location(bridgelink.StressLocation.BOTTOM_GIRDER,False)
 
-stress_history_graph.ShowGrid = True
+stress_history_graph.show_grid = True

@@ -1,10 +1,10 @@
-import BridgeLink
-pgsuper = BridgeLink.GetPGSuper()
+import bridgelink
+pgsuper = bridgelink.get_pgsuper()
 
-nReports = pgsuper.Reports.Count()
+nReports = pgsuper.reports.count
 
 for i in range(0,nReports):
-   pgsuper.Views.CreateReport(i,False)
+   pgsuper.views.create_report(i,False)
 
 
 

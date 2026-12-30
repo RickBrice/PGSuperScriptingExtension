@@ -5,18 +5,17 @@
 
 void CPyEdit::Enter()
 {
-   auto pBroker = m_pBroker.lock();
-   if (!pBroker || m_pEdit)
+   auto pBroker = Lock(m_pBroker);
+   if (m_pEdit)
    {
-      PyErr_SetString(PyExc_RuntimeError, pBroker ? "This edit is open already" : "The project is closed");
-      boost::python::throw_error_already_set();
+      throw std::runtime_error("This edit is open already");
    }
 
    GET_IFACE2(pBroker, IProjectEdit, pProjectEdit);
-   m_pEdit.reset(new WBFL::EAF::EditScope(pProjectEdit->Edit(std::_tstring(CA2T(m_Name.c_str(), CP_UTF8)))));
+   m_pEdit.reset(new WBFL::EAF::EditScope(pProjectEdit->Edit(m_Name))); // EditScope can't be moved, so make_unique can't be used
 }
 
-bool CPyEdit::Exit(boost::python::object type, boost::python::object, boost::python::object)
+bool CPyEdit::Exit(const py::object& type, const py::object&, const py::object&)
 {
    auto pEdit = std::move(m_pEdit); // the edit is over when this function returns, whatever happens
    if (pEdit && type.is_none())

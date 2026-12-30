@@ -9,35 +9,36 @@ void CPyRoadway::Init(std::weak_ptr<WBFL::EAF::Broker> pBroker)
 
 void CPyRoadway::Reset()
 {
+   m_pAlignment.reset();
 }
 
 void CPyRoadway::SetAlignmentData(const AlignmentData2& data)
 {
-   m_pAlignment.lock()->SetAlignmentData2(data);
+   Lock(m_pAlignment)->SetAlignmentData2(data);
 }
 
 AlignmentData2 CPyRoadway::GetAlignmentData() const
 {
-   return m_pAlignment.lock()->GetAlignmentData2();
+   return Lock(m_pAlignment)->GetAlignmentData2();
 }
 
 void CPyRoadway::SetProfileData(const ProfileData2& data)
 {
-   m_pAlignment.lock()->SetProfileData2(data);
+   Lock(m_pAlignment)->SetProfileData2(data);
 }
 
 ProfileData2 CPyRoadway::GetProfileData() const
 {
-   return m_pAlignment.lock()->GetProfileData2();
+   return Lock(m_pAlignment)->GetProfileData2();
 }
 
 void CPyRoadway::SetRoadwaySectionData(const RoadwaySectionData& data)
 {
-   m_pAlignment.lock()->SetRoadwaySectionData(data);
+   Lock(m_pAlignment)->SetRoadwaySectionData(data);
 }
 
 RoadwaySectionData CPyRoadway::GetRoadwaySectionData() const
 {
-   return m_pAlignment.lock()->GetRoadwaySectionData();
+   return Lock(m_pAlignment)->GetRoadwaySectionData();
 }
 

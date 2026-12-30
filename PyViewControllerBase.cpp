@@ -14,26 +14,29 @@ void CPyViewControllerBase::Init(const std::shared_ptr<IEAFViewController>& pVie
 
 void CPyViewControllerBase::Close()
 {
-   m_pViewController->Close();
+   if (IsOpen()) // closing a closed view does nothing
+   {
+      m_pViewController->Close();
+   }
 }
 
 bool CPyViewControllerBase::IsOpen() const
 {
-   return m_pViewController->IsOpen();
+   return m_pViewController && m_pViewController->IsOpen();
 }
 
 void CPyViewControllerBase::Minimize()
 {
-   m_pViewController->Minimize();
+   Open(m_pViewController)->Minimize();
 }
 
 void CPyViewControllerBase::Maximize()
 {
-   m_pViewController->Maximize();
+   Open(m_pViewController)->Maximize();
 }
 
 void CPyViewControllerBase::Restore()
 {
-   m_pViewController->Restore();
+   Open(m_pViewController)->Restore();
 }
 

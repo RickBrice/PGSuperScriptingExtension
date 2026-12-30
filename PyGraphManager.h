@@ -9,7 +9,7 @@ public:
    void Reset();
 
    IndexType GetGraphBuilderCount();
-   boost::python::list GetGraphNames();
+   std::vector<std::_tstring> GetGraphNames();
 
 private:
    std::weak_ptr<IEAFGraphManager> m_pGraphManager;

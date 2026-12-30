@@ -115,6 +115,9 @@
     <ClCompile Include="PyAnalysisResultsGraphViewController.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="PyAnalysis.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="PyPGSuperTypes.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -139,6 +142,9 @@
     <ClCompile Include="PyPointOfInterestTypes.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="PyProjectTypes.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="PyGirderPropertiesGraphViewController.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -157,16 +163,10 @@
     <ClCompile Include="PyLossParameters.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Console.cpp">
+    <ClCompile Include="PythonConsoleView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="StreamEdit.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="PyIORedirector.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="GILManager.cpp">
+    <ClCompile Include="PythonOutput.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="PyMomentCapacity.cpp">
@@ -279,6 +279,12 @@
     <ClInclude Include="PyAnalysisResultsGraphViewController.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="PyLock.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PyAnalysis.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="PyPGSuperTypes.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -303,6 +309,9 @@
     <ClInclude Include="PyPointOfInterestTypes.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="PyProjectTypes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="PyGirderPropertiesGraphViewController.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -321,16 +330,10 @@
     <ClInclude Include="PyLossParameters.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Console.h">
+    <ClInclude Include="PythonConsoleView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="StreamEdit.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="PyIORedirector.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="GILManager.h">
+    <ClInclude Include="PythonOutput.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="PyMomentCapacity.h">

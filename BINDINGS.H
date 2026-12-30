@@ -13,6 +13,7 @@
 #include "PyEffectiveFlangeWidth.h"
 #include "PyLossParameters.h"
 #include "PyMomentCapacity.h"
+#include "PyAnalysis.h"
 
 #include <IFace\VersionInfo.h>
 #include "PyEdit.h"
@@ -32,10 +33,10 @@ public:
    std::string GetVersionWithBuildNumber() const;
 
    /// Several changes as one step in the Undo list. See CPyEdit
-   std::shared_ptr<CPyEdit> Edit(const std::string& name);
+   std::shared_ptr<CPyEdit> Edit(const std::_tstring& name);
 
    /// The items of the Status Center, as a list of Scripting::StatusItem
-   boost::python::list Status();
+   py::list Status();
 
    CPyProjectProperties Properties();
    CPyEnvironment Environment();
@@ -50,6 +51,14 @@ public:
    CPyEffectiveFlangeWidth EffectiveFlangeWidth();
    CPyLossParameters LossParameters();
    CPyMomentCapacity MomentCapacity();
+
+   CPyIntervals Intervals();
+   CPyStrandGeometry StrandGeometry();
+   CPySectionProperties SectionProperties();
+   CPyTendonGeometry TendonGeometry();
+   CPyProductForces ProductForces();
+   CPyCombinedForces CombinedForces();
+   CPyLimitStateForces LimitStateForces();
 
 private:
    std::weak_ptr<WBFL::EAF::Broker> m_pBroker;
@@ -68,4 +77,12 @@ private:
    CPyEffectiveFlangeWidth m_EffectiveFlangeWidth;
    CPyLossParameters m_LossParameters;
    CPyMomentCapacity m_MomentCapacity;
+
+   CPyIntervals m_Intervals;
+   CPyStrandGeometry m_StrandGeometry;
+   CPySectionProperties m_SectionProperties;
+   CPyTendonGeometry m_TendonGeometry;
+   CPyProductForces m_ProductForces;
+   CPyCombinedForces m_CombinedForces;
+   CPyLimitStateForces m_LimitStateForces;
 };

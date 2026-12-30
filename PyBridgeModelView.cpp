@@ -90,75 +90,95 @@ bool CPyBridgeModelView::GetSchematic() const
 
 void CPyBridgeModelView::ClearSelection()
 {
-   m_pSelection.lock()->ClearSelection();
+   Lock(m_pSelection)->ClearSelection();
 }
 
 PierIndexType CPyBridgeModelView::GetSelectedPier()
 {
-   return m_pSelection.lock()->GetSelectedPier();
+   return Lock(m_pSelection)->GetSelectedPier();
 }
 
 SpanIndexType CPyBridgeModelView::GetSelectedSpan()
 {
-   return m_pSelection.lock()->GetSelectedSpan();
+   return Lock(m_pSelection)->GetSelectedSpan();
 }
 
 CGirderKey CPyBridgeModelView::GetSelectedGirder()
 {
-   return m_pSelection.lock()->GetSelectedGirder();
+   return Lock(m_pSelection)->GetSelectedGirder();
 }
 
 CSegmentKey CPyBridgeModelView::GetSelectedSegment()
 {
-   return m_pSelection.lock()->GetSelectedSegment();
+   return Lock(m_pSelection)->GetSelectedSegment();
+}
+
+CClosureKey CPyBridgeModelView::GetSelectedClosureJoint()
+{
+   return Lock(m_pSelection)->GetSelectedClosureJoint();
+}
+
+SupportIDType CPyBridgeModelView::GetSelectedTemporarySupport()
+{
+   return Lock(m_pSelection)->GetSelectedTemporarySupport();
 }
 
 bool CPyBridgeModelView::IsDeckSelected()
 {
-   return m_pSelection.lock()->IsDeckSelected();
+   return Lock(m_pSelection)->IsDeckSelected();
 }
 
 bool CPyBridgeModelView::IsAlignmentSelected()
 {
-   return m_pSelection.lock()->IsAlignmentSelected();
+   return Lock(m_pSelection)->IsAlignmentSelected();
 }
 
 bool CPyBridgeModelView::IsRailingSystemSelected(pgsTypes::TrafficBarrierOrientation orientation)
 {
-   return m_pSelection.lock()->IsRailingSystemSelected(orientation);
+   return Lock(m_pSelection)->IsRailingSystemSelected(orientation);
 }
 
 void CPyBridgeModelView::SelectPier(PierIndexType pierIdx)
 {
-   m_pSelection.lock()->SelectPier(pierIdx);
+   Lock(m_pSelection)->SelectPier(pierIdx);
 }
 
 void CPyBridgeModelView::SelectSpan(SpanIndexType spanIdx)
 {
-   m_pSelection.lock()->SelectSpan(spanIdx);
+   Lock(m_pSelection)->SelectSpan(spanIdx);
 }
 
 void CPyBridgeModelView::SelectGirder(const CGirderKey& girderKey)
 {
-   m_pSelection.lock()->SelectGirder(girderKey);
+   Lock(m_pSelection)->SelectGirder(girderKey);
 }
 
 void CPyBridgeModelView::SelectSegment(const CSegmentKey& segmentKey)
 {
-   m_pSelection.lock()->SelectSegment(segmentKey);
+   Lock(m_pSelection)->SelectSegment(segmentKey);
+}
+
+void CPyBridgeModelView::SelectClosureJoint(const CClosureKey& closureKey)
+{
+   Lock(m_pSelection)->SelectClosureJoint(closureKey);
+}
+
+void CPyBridgeModelView::SelectTemporarySupport(SupportIDType tsID)
+{
+   Lock(m_pSelection)->SelectTemporarySupport(tsID);
 }
 
 void CPyBridgeModelView::SelectDeck()
 {
-   m_pSelection.lock()->SelectDeck();
+   Lock(m_pSelection)->SelectDeck();
 }
 
 void CPyBridgeModelView::SelectAlignment()
 {
-   m_pSelection.lock()->SelectAlignment();
+   Lock(m_pSelection)->SelectAlignment();
 }
 
 void CPyBridgeModelView::SelectRailingSystem(pgsTypes::TrafficBarrierOrientation orientation)
 {
-   m_pSelection.lock()->SelectRailingSystem(orientation);
+   Lock(m_pSelection)->SelectRailingSystem(orientation);
 }

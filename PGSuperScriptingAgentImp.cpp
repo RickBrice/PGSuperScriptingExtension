@@ -6,7 +6,6 @@
 #include "PyEditorFrame.h"
 #include "PyEditorView.h"
 
-#include <boost/python/detail/wrap_python.hpp> // Python.h, with the release library of Python also in Debug
 #include "ScintillaDocView.h"
 #include "dllmain.h" // for CExtensionApp
 
@@ -14,8 +13,9 @@
 #include <EAF\EAFApp.h>
 
 #include "PyScriptEngine.h"
-
-#include "GILManager.h"
+#include "PythonConsoleView.h"
+#include <EAF/EAFOutputChildFrame.h>
+#include <EAF/EAFUIIntegration.h>
 
 BEGIN_MESSAGE_MAP(CMyCmdTarget, CCmdTarget)
    ON_COMMAND(ID_MACROS, OnMacros)
@@ -36,9 +36,16 @@ void CMyCmdTarget::Reset()
 {
    m_pMyAgent = nullptr;
 
+   // Destroy the modeless Macro Manager, not just hide it. It belongs to this document's agent and
+   // points at its script engine; left alive, it would outlive both.
+   //
+   // Use the Win32 ::DestroyWindow, not CWnd::DestroyWindow. CWnd::DestroyWindow expects the window in the
+   // current MFC module state's window map; the dialog's messages are handled under a different module
+   // state, so it isn't, and MFC asserts (wincore.cpp, m_hWnd == hWndOrig). The dialog's own window
+   // procedure still runs in its own state and detaches it from MFC in OnNcDestroy.
    if (m_MacroDlg.GetSafeHwnd() != nullptr)
    {
-      m_MacroDlg.ShowWindow(SW_HIDE);
+      ::DestroyWindow(m_MacroDlg.GetSafeHwnd());
    }
 }
 
@@ -54,46 +61,14 @@ void CMyCmdTarget::OnMacros()
    m_MacroDlg.SetForegroundWindow();
 }
 
-#include <thread>
-void InteractivePython()
-{
-   NppPythonScript::GILLock lock;
-   AllocConsole();
-
-   {
-      CPyIORedirector ioredirect;
-
-      PyRun_SimpleString("import code");
-      PyRun_SimpleString("ic = code.InteractiveConsole()");
-      PyRun_SimpleString("ic.interact()");
-   }
-
-   FreeConsole();
-}
-#include "GILManager.h"
-void CMyCmdTarget::OnInteractive()
-{
-   //InteractivePython();
-   NppPythonScript::GILRelease release;
-   std::thread t(InteractivePython);
-   t.join();
-}
-
 void CMyCmdTarget::OnShowConsole()
 {
-   EAFGetMainFrame()->ShowControlBar(&(m_pMyAgent->m_Console),!m_pMyAgent->m_Console.IsVisible(),FALSE);
+   m_pMyAgent->ShowConsoleView();
 }
 
 void CMyCmdTarget::OnUpdateShowConsole(CCmdUI *pCmdUI)
 {
-   if (m_pMyAgent->m_Console.IsVisible())
-   {
-      pCmdUI->SetText(_T("Hide Console"));
-   }
-   else
-   {
-      pCmdUI->SetText(_T("Show Console"));
-   }
+   pCmdUI->Enable(m_pMyAgent->m_ConsoleViewKey != -1);
 }
 
 /////////////////////////////////////////////////////////////
@@ -109,14 +84,33 @@ CPGSuperScriptingAgent::CPGSuperScriptingAgent()
 
 void CPGSuperScriptingAgent::RegisterViews()
 {
-   //GET_IFACE(IEAFViewRegistrar,pViewRegistrar);
    //m_SourceEditorViewKey = pViewRegistrar->RegisterView(IDR_MENU,this,RUNTIME_CLASS(CPyEditorFrame),RUNTIME_CLASS(CPyEditorView));
+
+   // The Python console is a view, not a docking bar. A docking bar created by this DLL lives in this
+   // DLL's MFC module state, which BridgeLink's frame can't see; that caused asserts and a hang.
+   GET_IFACE(IEAFViewRegistrar, pViewRegistrar);
+   auto callback = std::dynamic_pointer_cast<WBFL::EAF::ICommandCallback>(shared_from_this());
+   m_ConsoleViewKey = pViewRegistrar->RegisterView(IDR_MENU, callback, RUNTIME_CLASS(CEAFOutputChildFrame), RUNTIME_CLASS(CPythonConsoleView), nullptr, 1);
 }
 
 void CPGSuperScriptingAgent::UnregisterViews()
 {
-   //GET_IFACE(IEAFViewRegistrar,pViewRegistrar);
-   //pViewRegistrar->RemoveView(m_SourceEditorViewKey);
+   if (m_ConsoleViewKey != -1)
+   {
+      GET_IFACE(IEAFViewRegistrar, pViewRegistrar);
+      pViewRegistrar->RemoveView(m_ConsoleViewKey);
+      m_ConsoleViewKey = -1;
+   }
+}
+
+void CPGSuperScriptingAgent::ShowConsoleView()
+{
+   // Must not run under AFX_MANAGE_STATE(AfxGetStaticModuleState()); see CEAFDocument::CreateView
+   if (m_ConsoleViewKey != -1)
+   {
+      GET_IFACE(IEAFViewRegistrar, pViewRegistrar);
+      pViewRegistrar->CreateView(m_ConsoleViewKey, this);
+   }
 }
 
 void CPGSuperScriptingAgent::CreateMenus()
@@ -211,6 +205,8 @@ bool CPGSuperScriptingAgent::Reset()
 
    m_MyCommandTarget.Reset();
 
+   ScriptEngine.Reset();
+
    return true;
 }
 
@@ -230,14 +226,6 @@ void CPGSuperScriptingAgent::IntegrateWithUI(bool bIntegrate)
       CreateMenus();
       CreateToolBar();
       RegisterViews();
-
-      {
-         AFX_MANAGE_STATE(AfxGetStaticModuleState());
-         m_Console.Create(EAFGetMainFrame(), IDD_CONSOLE, CBRS_SIZE_DYNAMIC | CBRS_FLOATING, AFX_IDW_CONTROLBAR_LAST + 10);
-      }
-      m_Console.EnableDocking(CBRS_ALIGN_ANY);
-      EAFGetMainFrame()->FloatControlBar(&m_Console,CPoint(500,500),0);
-      m_Console.SetWindowText(_T("Python"));
    }
    else
    {
@@ -392,7 +380,7 @@ void CPGSuperScriptingAgent::EditScript(LPCTSTR lpszScriptFile)
       {
          CScintillaCtrl& ctrl = pView->GetCtrl();
 
-         CString strScriptStarter("#PGSuper Python Script\n\nimport BridgeLink\npgsuper = BridgeLink.GetPGSuper()\n\n# Add script code below\n");
+         CString strScriptStarter("#PGSuper Python Script\n\nimport bridgelink\npgsuper = bridgelink.get_pgsuper()\n\n# Add script code below\n");
          ctrl.AddText(strScriptStarter.GetLength(), strScriptStarter.GetBuffer());
       }
    }

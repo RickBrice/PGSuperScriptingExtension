@@ -3,114 +3,125 @@
 
 #include "Bindings.h"
 
-using namespace boost::python;
-
-void export_view_types()
+void export_view_types(py::module_& m)
 {
    // view creation methods
-   class_<CPyViews>("Views", "Manipulate views")
-      .def("CreateBridgeModelView", &CPyViews::CreateBridgeModelView)
-      .def("CreateGirderView", &CPyViews::CreateGirderView)
-      .def("CreateLoadsView", &CPyViews::CreateLoadsView)
-      .def("CreateLibraryEditorView", &CPyViews::CreateLibraryEditorView)
-      .def("CreateGraphView", &CPyViews::CreateGraphView)
-      .def("CreateGraphViewByName", &CPyViews::CreateGraphViewByName, return_value_policy<manage_new_object>())
-      .def("CreateReport", &CPyViews::CreateReport)
+   py::class_<CPyViews>(m, "ViewManager", "Creates views")
+      .def("create_bridge_model_view", &CPyViews::CreateBridgeModelView)
+      .def("create_girder_view", &CPyViews::CreateGirderView)
+      .def("create_loads_view", &CPyViews::CreateLoadsView)
+      .def("create_library_editor_view", &CPyViews::CreateLibraryEditorView)
+      .def("create_graph_view", &CPyViews::CreateGraphView, py::arg("index"))
+      .def("create_graph_view_by_name", &CPyViews::CreateGraphViewByName, py::arg("name"),
+         "Creates a graph view and returns its controller (for example, a StabilityGraph)")
+      .def("create_report", &CPyViews::CreateReport, py::arg("index"), py::arg("prompt"))
       ;
 
    // base class controller for all views
-   class_<CPyViewControllerBase>("ViewController")
-      .def("Close", &CPyViewControllerBase::Close)
-      .def("IsOpen", &CPyViewControllerBase::IsOpen)
-      .def("Minimize", &CPyViewControllerBase::Minimize)
-      .def("Maximize", &CPyViewControllerBase::Maximize)
-      .def("Restore", &CPyViewControllerBase::Restore)
+   py::class_<CPyViewControllerBase>(m, "ViewController")
+      .def("close", &CPyViewControllerBase::Close)
+      .def_property_readonly("is_open", &CPyViewControllerBase::IsOpen)
+      .def("minimize", &CPyViewControllerBase::Minimize)
+      .def("maximize", &CPyViewControllerBase::Maximize)
+      .def("restore", &CPyViewControllerBase::Restore)
       ;
 
    // bridge model view
-   enum_<IBridgeModelViewController::ViewMode>("BridgeModelViewMode")
-      .value("Bridge", IBridgeModelViewController::Bridge)
-      .value("Alignment", IBridgeModelViewController::Alignment)
-      ;
+   py::native_enum<IBridgeModelViewController::ViewMode>(m, "BridgeModelViewMode", "enum.Enum")
+      .value("BRIDGE", IBridgeModelViewController::Bridge)
+      .value("ALIGNMENT", IBridgeModelViewController::Alignment)
+      .finalize();
 
-   class_<CPyBridgeModelView, bases<CPyViewControllerBase>>("BridgeModelView")
-      .def("SetGroupRange", &CPyBridgeModelView::SetGroupRange)
-      .def("GetGroupRange", &CPyBridgeModelView::GetGroupRange)
-      .add_property("CutStation", &CPyBridgeModelView::GetCutStation, &CPyBridgeModelView::SetCutStation)
-      .add_property("ViewMode", &CPyBridgeModelView::GetViewMode, &CPyBridgeModelView::SetViewMode)
-      .add_property("NorthUp", &CPyBridgeModelView::GetNorthUp, &CPyBridgeModelView::SetNorthUp)
-      .add_property("ShowLabels", &CPyBridgeModelView::GetShowLabels, &CPyBridgeModelView::SetShowLabels)
-      .add_property("ShowDimensions", &CPyBridgeModelView::GetShowDimensions, &CPyBridgeModelView::SetShowDimensions)
-      .add_property("ShowBridge", &CPyBridgeModelView::GetShowBridge, &CPyBridgeModelView::SetShowBridge)
-      .add_property("Schematic", &CPyBridgeModelView::GetSchematic, &CPyBridgeModelView::SetSchematic)
+   py::class_<CPyBridgeModelView, CPyViewControllerBase>(m, "BridgeModelView")
+      .def_property("group_range",
+         [](const CPyBridgeModelView& self)
+         {
+            GroupIndexType startGroupIdx, endGroupIdx;
+            self.GetGroupRange(&startGroupIdx, &endGroupIdx);
+            return py::make_tuple(startGroupIdx, endGroupIdx);
+         },
+         [](CPyBridgeModelView& self, std::pair<GroupIndexType, GroupIndexType> range) { self.SetGroupRange(range.first, range.second); },
+         "(start_group_index, end_group_index)")
+      .def_property("cut_station", &CPyBridgeModelView::GetCutStation, &CPyBridgeModelView::SetCutStation)
+      .def_property("view_mode", &CPyBridgeModelView::GetViewMode, &CPyBridgeModelView::SetViewMode)
+      .def_property("north_up", &CPyBridgeModelView::GetNorthUp, &CPyBridgeModelView::SetNorthUp)
+      .def_property("show_labels", &CPyBridgeModelView::GetShowLabels, &CPyBridgeModelView::SetShowLabels)
+      .def_property("show_dimensions", &CPyBridgeModelView::GetShowDimensions, &CPyBridgeModelView::SetShowDimensions)
+      .def_property("show_bridge", &CPyBridgeModelView::GetShowBridge, &CPyBridgeModelView::SetShowBridge)
+      .def_property("schematic", &CPyBridgeModelView::GetSchematic, &CPyBridgeModelView::SetSchematic)
 
-      .def("ClearSelection", &CPyBridgeModelView::ClearSelection)
+      .def("clear_selection", &CPyBridgeModelView::ClearSelection)
 
-      .def("GetSelectPier", &CPyBridgeModelView::GetSelectedPier)
-      .def("SelectPier", &CPyBridgeModelView::SelectPier)
+      .def_property_readonly("selected_pier", &CPyBridgeModelView::GetSelectedPier)
+      .def("select_pier", &CPyBridgeModelView::SelectPier, py::arg("pier_index"))
 
-      .def("GetSelectSpan", &CPyBridgeModelView::GetSelectedSpan)
-      .def("SelectSpan", &CPyBridgeModelView::SelectSpan)
+      .def_property_readonly("selected_span", &CPyBridgeModelView::GetSelectedSpan)
+      .def("select_span", &CPyBridgeModelView::SelectSpan, py::arg("span_index"))
 
-      .def("GetSelectGirder", &CPyBridgeModelView::GetSelectedGirder)
-      .def("SelectGirder", &CPyBridgeModelView::SelectGirder)
+      .def_property_readonly("selected_girder", &CPyBridgeModelView::GetSelectedGirder)
+      .def("select_girder", &CPyBridgeModelView::SelectGirder, py::arg("girder_key"))
 
-      .def("GetSelectSegment", &CPyBridgeModelView::GetSelectedSegment)
-      .def("SelectSegment", &CPyBridgeModelView::SelectSegment)
+      .def_property_readonly("selected_segment", &CPyBridgeModelView::GetSelectedSegment)
+      .def("select_segment", &CPyBridgeModelView::SelectSegment, py::arg("segment_key"))
 
-      .def("IsDeckSelected", &CPyBridgeModelView::IsDeckSelected)
-      .def("SelectDeck", &CPyBridgeModelView::SelectDeck)
+      .def_property_readonly("selected_closure_joint", &CPyBridgeModelView::GetSelectedClosureJoint)
+      .def("select_closure_joint", &CPyBridgeModelView::SelectClosureJoint, py::arg("closure_key"))
 
-      .def("IsAlignmentSelected", &CPyBridgeModelView::IsAlignmentSelected)
-      .def("SelectAlignment", &CPyBridgeModelView::SelectAlignment)
+      .def_property_readonly("selected_temporary_support", &CPyBridgeModelView::GetSelectedTemporarySupport)
+      .def("select_temporary_support", &CPyBridgeModelView::SelectTemporarySupport, py::arg("temporary_support_id"))
 
-      .def("IsRailingSystemSelected", &CPyBridgeModelView::IsRailingSystemSelected)
-      .def("SelectRailingSystem", &CPyBridgeModelView::SelectRailingSystem)
+      .def_property_readonly("is_deck_selected", &CPyBridgeModelView::IsDeckSelected)
+      .def("select_deck", &CPyBridgeModelView::SelectDeck)
+
+      .def_property_readonly("is_alignment_selected", &CPyBridgeModelView::IsAlignmentSelected)
+      .def("select_alignment", &CPyBridgeModelView::SelectAlignment)
+
+      .def("is_railing_system_selected", &CPyBridgeModelView::IsRailingSystemSelected, py::arg("orientation"))
+      .def("select_railing_system", &CPyBridgeModelView::SelectRailingSystem, py::arg("orientation"))
       ;
 
    // girder model view
-   class_<CPyGirderModelView, bases<CPyViewControllerBase>>("GirderModelView")
-      .add_property("SyncWithBridgeModelView", &CPyGirderModelView::GetSyncWithBridgeModelView, &CPyGirderModelView::SetSyncWithBridgeModelView)
-      .def("GetGirder", &CPyGirderModelView::GetGirder, return_internal_reference<>())
-      .def("SelectGirder", &CPyGirderModelView::SelectGirder)
-      .add_property("Event", &CPyGirderModelView::GetEvent, &CPyGirderModelView::SetEvent)
-      .def("GetCutLocation", &CPyGirderModelView::GetCutLocation)
-      .def("CutAt", &CPyGirderModelView::CutAt)
-      .def("CutAtNext", &CPyGirderModelView::CutAtNext)
-      .def("CutAtPrev", &CPyGirderModelView::CutAtPrev)
-      .def("GetMinCutLocation", &CPyGirderModelView::GetMinCutLocation)
-      .def("GetMaxCutLocation", &CPyGirderModelView::GetMaxCutLocation)
-      .add_property("ShowStrands", &CPyGirderModelView::GetShowStrands, &CPyGirderModelView::SetShowStrands)
-      .add_property("ShowStrandCG", &CPyGirderModelView::GetShowStrandCG, &CPyGirderModelView::SetShowStrandCG)
-      .add_property("ShowCG", &CPyGirderModelView::GetShowCG, &CPyGirderModelView::SetShowCG)
-      .add_property("ShowSectionProperties", &CPyGirderModelView::GetShowSectionProperties, &CPyGirderModelView::SetShowSectionProperties)
-      .add_property("ShowDimensions", &CPyGirderModelView::GetShowDimensions, &CPyGirderModelView::SetShowDimensions)
-      .add_property("ShowLongitindalReinforcement", &CPyGirderModelView::GetShowLongitudinalReinforcement, &CPyGirderModelView::SetShowLongitudinalReinforcement)
-      .add_property("ShowTransverseReinforcement", &CPyGirderModelView::GetShowTransverseReinforcement, &CPyGirderModelView::SetShowTransverseReinforcement)
-      .add_property("ShowLoads", &CPyGirderModelView::GetShowLoads, &CPyGirderModelView::SetShowLoads)
-      .add_property("Schematic", &CPyGirderModelView::GetSchematic, &CPyGirderModelView::SetSchematic)
+   py::class_<CPyGirderModelView, CPyViewControllerBase>(m, "GirderModelView")
+      .def_property("sync_with_bridge_model_view", &CPyGirderModelView::GetSyncWithBridgeModelView, &CPyGirderModelView::SetSyncWithBridgeModelView)
+      .def_property_readonly("girder", [](const CPyGirderModelView& self) { return self.GetGirder(); })
+      .def("select_girder", &CPyGirderModelView::SelectGirder, py::arg("girder_key"))
+      .def_property("event", &CPyGirderModelView::GetEvent, &CPyGirderModelView::SetEvent)
+      .def_property_readonly("cut_location", &CPyGirderModelView::GetCutLocation)
+      .def("cut_at", &CPyGirderModelView::CutAt, py::arg("x"))
+      .def("cut_at_next", &CPyGirderModelView::CutAtNext)
+      .def("cut_at_prev", &CPyGirderModelView::CutAtPrev)
+      .def_property_readonly("min_cut_location", &CPyGirderModelView::GetMinCutLocation)
+      .def_property_readonly("max_cut_location", &CPyGirderModelView::GetMaxCutLocation)
+      .def_property("show_strands", &CPyGirderModelView::GetShowStrands, &CPyGirderModelView::SetShowStrands)
+      .def_property("show_strand_cg", &CPyGirderModelView::GetShowStrandCG, &CPyGirderModelView::SetShowStrandCG)
+      .def_property("show_cg", &CPyGirderModelView::GetShowCG, &CPyGirderModelView::SetShowCG)
+      .def_property("show_section_properties", &CPyGirderModelView::GetShowSectionProperties, &CPyGirderModelView::SetShowSectionProperties)
+      .def_property("show_dimensions", &CPyGirderModelView::GetShowDimensions, &CPyGirderModelView::SetShowDimensions)
+      .def_property("show_longitudinal_reinforcement", &CPyGirderModelView::GetShowLongitudinalReinforcement, &CPyGirderModelView::SetShowLongitudinalReinforcement)
+      .def_property("show_transverse_reinforcement", &CPyGirderModelView::GetShowTransverseReinforcement, &CPyGirderModelView::SetShowTransverseReinforcement)
+      .def_property("show_loads", &CPyGirderModelView::GetShowLoads, &CPyGirderModelView::SetShowLoads)
+      .def_property("schematic", &CPyGirderModelView::GetSchematic, &CPyGirderModelView::SetSchematic)
       ;
 
    // loads view
-   enum_<ILoadsViewController::Field>("LoadsViewField")
-      .value("Type", ILoadsViewController::Type)
-      .value("Event", ILoadsViewController::Event)
-      .value("LoadCase", ILoadsViewController::LoadCase)
-      .value("Location", ILoadsViewController::Location)
-      .value("Magnitude", ILoadsViewController::Magnitude)
-      .value("Description", ILoadsViewController::Description)
-      ;
+   py::native_enum<ILoadsViewController::Field>(m, "LoadsViewField", "enum.Enum")
+      .value("TYPE", ILoadsViewController::Type)
+      .value("EVENT", ILoadsViewController::Event)
+      .value("LOAD_CASE", ILoadsViewController::LoadCase)
+      .value("LOCATION", ILoadsViewController::Location)
+      .value("MAGNITUDE", ILoadsViewController::Magnitude)
+      .value("DESCRIPTION", ILoadsViewController::Description)
+      .finalize();
 
-   enum_<ILoadsViewController::Direction>("LoadsViewSortDirection")
-      .value("Ascending", ILoadsViewController::Ascending)
-      .value("Descending", ILoadsViewController::Descending)
-      ;
+   py::native_enum<ILoadsViewController::Direction>(m, "LoadsViewSortDirection", "enum.Enum")
+      .value("ASCENDING", ILoadsViewController::Ascending)
+      .value("DESCENDING", ILoadsViewController::Descending)
+      .finalize();
 
-   class_<CPyLoadsView, bases<CPyViewControllerBase>>("LoadsView")
-      .def("SortBy", &CPyLoadsView::SortBy)
-      .add_property("LoadCount", &CPyLoadsView::GetLoadCount)
-      .add_property("FieldValue", &CPyLoadsView::GetFieldValue)
-      .def("DeleteLoad", &CPyLoadsView::DeleteLoad)
+   py::class_<CPyLoadsView, CPyViewControllerBase>(m, "LoadsView")
+      .def("sort_by", &CPyLoadsView::SortBy, py::arg("field"), py::arg("direction"))
+      .def_property_readonly("load_count", &CPyLoadsView::GetLoadCount)
+      .def("get_field_value", &CPyLoadsView::GetFieldValue, py::arg("index"), py::arg("field"))
+      .def("delete_load", &CPyLoadsView::DeleteLoad, py::arg("index"))
       ;
-
 }

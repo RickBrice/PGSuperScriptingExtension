@@ -30,7 +30,6 @@ public:
    void SetShowGirder(bool bShow);
    bool GetShowGirder() const;
 
-   static CPyGirderPropertiesGraphViewController* GetGraphController(CPyViewControllerBase* pController);
 
 private:
    std::shared_ptr<IGirderPropertiesGraphViewController> m_pMyViewController;

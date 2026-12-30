@@ -18,7 +18,6 @@ public:
    void SetShowGrid(bool bShow);
    bool GetShowGrid() const;
 
-   static CPyStabilityGraphViewController* GetGraphController(CPyViewControllerBase* pController);
 
 private:
    std::shared_ptr<IStabilityGraphViewController> m_pMyViewController;

@@ -16,7 +16,7 @@ public:
    void SelectSegment(const CSegmentKey& segment);
 
    std::vector<ActionType> GetActionTypes() const;
-   boost::python::str GetActionName(ActionType action) const;
+   std::_tstring GetActionName(ActionType action) const;
 
    void SetResultsType(ResultsType resultsType);
    ResultsType GetResultsType() const;
@@ -28,18 +28,18 @@ public:
    pgsTypes::AnalysisType GetAnalysisType() const;
 
    IndexType GetGraphTypeCount() const;
-   boost::python::str GetGraphType(IndexType idx) const;
+   std::_tstring GetGraphType(IndexType idx) const;
    void SelectGraphTypeByIndex(IndexType idx);
-   void SelectGraphTypeByName(LPCSTR lpszType);
+   void SelectGraphTypeByName(const std::_tstring& strType);
 
    IndexType GetGraphCount() const;
    IndexType GetSelectedGraphCount() const;
-   boost::python::list GetSelectedGraphs() const;
-   boost::python::str GetGraphName(IndexType graphIdx) const;
+   std::vector<IndexType> GetSelectedGraphs() const;
+   std::_tstring GetGraphName(IndexType graphIdx) const;
    void SelectGraphByIndex(IndexType graphIdx);
-   void SelectGraphByName(LPCSTR lpszGraphName);
-   void SelectGraphsByIndex(const boost::python::list& lGraphs);
-   void SelectGraphsByName(const boost::python::list& lGraphs);
+   void SelectGraphByName(const std::_tstring& strGraphName);
+   void SelectGraphsByIndex(const std::vector<IndexType>& vGraphs);
+   void SelectGraphsByName(const std::vector<std::_tstring>& vGraphNames);
 
    void SetShowGrid(bool bShow);
    bool GetShowGrid() const;
@@ -50,7 +50,6 @@ public:
    void SelectStressLocation(pgsTypes::StressLocation location, bool bSelect);
    bool IsStressLocationSelected(pgsTypes::StressLocation location) const;
 
-   static CPySegmentAnalysisResultsGraphViewController* GetGraphController(CPyViewControllerBase* pController);
 
 private:
    std::shared_ptr<ISegmentAnalysisResultsGraphViewController> m_pMyViewController;

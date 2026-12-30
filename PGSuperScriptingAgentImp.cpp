@@ -223,7 +223,7 @@ bool CPGSuperScriptingAgent::ShutDown()
 
 ////////////////////////////////////////////////////////////////////
 // IAgentUIIntegration
-bool CPGSuperScriptingAgent::IntegrateWithUI(bool bIntegrate)
+void CPGSuperScriptingAgent::IntegrateWithUI(bool bIntegrate)
 {
    if ( bIntegrate )
    {
@@ -245,8 +245,6 @@ bool CPGSuperScriptingAgent::IntegrateWithUI(bool bIntegrate)
       RemoveToolBar();
       UnregisterViews();
    }
-
-   return true;
 }
 
 /////////////////////////////////////////////////////////////////////////////

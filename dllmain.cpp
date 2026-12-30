@@ -330,6 +330,17 @@ BOOST_PYTHON_MODULE(BridgeLink)
       .def("__exit__", &CPyEdit::Exit)
       ;
 
+   class_<Scripting::StatusItem>("StatusItem", no_init)
+      .add_property("Severity", &Scripting::StatusItem::GetSeverity)
+      .add_property("Rule", &Scripting::StatusItem::GetRule)
+      .add_property("Message", &Scripting::StatusItem::GetMessage)
+      .add_property("Location", &Scripting::StatusItem::GetLocation)
+      .add_property("Resolutions", &Scripting::StatusItem::GetResolutions)
+      .add_property("CanRemove", &Scripting::StatusItem::CanRemove)
+      .def("Resolve", &Scripting::StatusItem::Resolve, (arg("resolutionID"), arg("values") = dict()))
+      .def("Remove", &Scripting::StatusItem::Remove)
+      ;
+
    class_<CPyPGSuper>("PGSuper")
       .def("Edit", &CPyPGSuper::Edit) // with pgsuper.Edit("name"):
       .add_property("VersionString", &CPyPGSuper::GetVersionString)
@@ -337,6 +348,7 @@ BOOST_PYTHON_MODULE(BridgeLink)
       .add_property("Version", &CPyPGSuper::GetVersion)
       .add_property("VersionWithBuildNumber", &CPyPGSuper::GetVersionWithBuildNumber)
 
+      .add_property("Status", &CPyPGSuper::Status)
       .add_property("Properties", &CPyPGSuper::Properties)
       .add_property("Environment", &CPyPGSuper::Environment)
       .add_property("Roadway", &CPyPGSuper::Roadway)

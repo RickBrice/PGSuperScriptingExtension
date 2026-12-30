@@ -117,6 +117,11 @@ std::shared_ptr<CPyEdit> CPyPGSuper::Edit(const std::string& name)
    return std::make_shared<CPyEdit>(m_pBroker, name);
 }
 
+boost::python::list CPyPGSuper::Status()
+{
+   return Scripting::StatusItem::GetItems(m_pBroker);
+}
+
 CPyBridge CPyPGSuper::Bridge()
 {
    return m_Bridge;

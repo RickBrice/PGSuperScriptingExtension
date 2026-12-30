@@ -16,6 +16,7 @@
 
 #include <IFace\VersionInfo.h>
 #include "PyEdit.h"
+#include "StatusItem.h"
 
 
 class CPyPGSuper
@@ -32,6 +33,9 @@ public:
 
    /// Several changes as one step in the Undo list. See CPyEdit
    std::shared_ptr<CPyEdit> Edit(const std::string& name);
+
+   /// The items of the Status Center, as a list of Scripting::StatusItem
+   boost::python::list Status();
 
    CPyProjectProperties Properties();
    CPyEnvironment Environment();

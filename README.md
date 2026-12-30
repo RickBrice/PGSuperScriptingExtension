@@ -40,6 +40,21 @@ with pgsuper.Edit("Ignore creep and shrinkage"):
 
 A change or a calculation that isn't possible raises a `RuntimeError` with the message that a user would get. `Edit` was compiled, but not run, because of the problem below.
 
+### The Status Center
+
+```python
+for item in pgsuper.Status:
+    print(item.Severity, item.Rule, item.Message, [r["ID"] for r in item.Resolutions])
+    if item.Rule == "PGS.LiveLoad.RangeOfApplicability":
+        item.Resolve("LeverRule")
+```
+
+- Some items have resolutions: changes that solve the problem. Which one is right is an engineering decision. `Resolve(resolutionID, values)` applies one, as one step in the Undo list. `values` is a dict with the `Inputs` of the resolution.
+- `Remove()` removes information or a warning. An error stays until its cause is corrected.
+- `pgsuper.Status` is a new list each time. An item that is gone raises a `RuntimeError`.
+
+This was compiled, but not run, because of the problem below.
+
 ### Library entries that differ from the master library
 
 PGSuper asks the user what to do if a project and the master library have an entry with the same name and other values. A script makes that choice before it opens a project:

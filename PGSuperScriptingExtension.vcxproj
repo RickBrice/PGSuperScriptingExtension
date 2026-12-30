@@ -200,6 +200,7 @@
     <ClCompile Include="PyEditorFrame.cpp" />
     <ClCompile Include="PyEditorView.cpp" />
     <ClCompile Include="PyEdit.cpp" />
+    <ClCompile Include="StatusItem.cpp" />
     <ClCompile Include="PyEffectiveFlangeWidth.cpp" />
     <ClCompile Include="PyEffectivePrestressGraphViewController.cpp" />
     <ClCompile Include="PyEnvironment.cpp" />
@@ -259,6 +260,7 @@
     <ClInclude Include="PyEditorFrame.h" />
     <ClInclude Include="PyEditorView.h" />
     <ClInclude Include="PyEdit.h" />
+    <ClInclude Include="StatusItem.h" />
     <ClInclude Include="PyEffectiveFlangeWidth.h" />
     <ClInclude Include="PyEffectivePrestressGraphViewController.h" />
     <ClInclude Include="PyEnvironment.h" />

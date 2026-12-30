@@ -148,6 +148,9 @@
     <ClCompile Include="PyEdit.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="StatusItem.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="PyEffectiveFlangeWidth.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -307,6 +310,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="PyEdit.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StatusItem.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="PyEffectiveFlangeWidth.h">

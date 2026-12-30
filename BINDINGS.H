@@ -13,6 +13,7 @@
 #include "PyEffectiveFlangeWidth.h"
 #include "PyLossParameters.h"
 #include "PyMomentCapacity.h"
+#include "PyAnalysis.h"
 
 #include <IFace\VersionInfo.h>
 
@@ -43,6 +44,14 @@ public:
    CPyLossParameters LossParameters();
    CPyMomentCapacity MomentCapacity();
 
+   CPyIntervals Intervals();
+   CPyStrandGeometry StrandGeometry();
+   CPySectionProperties SectionProperties();
+   CPyTendonGeometry TendonGeometry();
+   CPyProductForces ProductForces();
+   CPyCombinedForces CombinedForces();
+   CPyLimitStateForces LimitStateForces();
+
 private:
    std::weak_ptr<IVersionInfo> m_pVersionInfo;
 
@@ -59,4 +68,12 @@ private:
    CPyEffectiveFlangeWidth m_EffectiveFlangeWidth;
    CPyLossParameters m_LossParameters;
    CPyMomentCapacity m_MomentCapacity;
+
+   CPyIntervals m_Intervals;
+   CPyStrandGeometry m_StrandGeometry;
+   CPySectionProperties m_SectionProperties;
+   CPyTendonGeometry m_TendonGeometry;
+   CPyProductForces m_ProductForces;
+   CPyCombinedForces m_CombinedForces;
+   CPyLimitStateForces m_LimitStateForces;
 };

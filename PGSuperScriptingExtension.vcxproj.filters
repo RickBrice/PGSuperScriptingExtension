@@ -115,6 +115,9 @@
     <ClCompile Include="PyAnalysisResultsGraphViewController.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="PyAnalysis.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="PyPGSuperTypes.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -268,6 +271,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="PyAnalysisResultsGraphViewController.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PyAnalysis.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="PyPGSuperTypes.h">

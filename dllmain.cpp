@@ -19,6 +19,7 @@
 #include <IFace\Selection.h>
 #include <IFace\AnalysisResults.h>
 #include <IFace\Bridge.h>
+#include <IFace\Intervals.h>
 #include "Scripting.h"
 
 
@@ -39,6 +40,7 @@
 #include "PyGraphTypes.h"
 #include "PyBridgeTypes.h"
 #include "PyPointOfInterestTypes.h"
+#include "PyAnalysis.h"
 
 #include <EAF/ComponentModule.h>
 WBFL::EAF::ComponentModule _Module;
@@ -71,6 +73,22 @@ PYBIND11_EMBEDDED_MODULE(bridgelink, m)
    export_graph_types(m);
    export_bridge_types(m);
    export_point_of_interest_types(m);
+   export_analysis_types(m); // after export_graph_types, which registers ResultsType
+
+   // Point2d, SectionValue and other WBFL types are registered by WBFL's own Python bindings (pyWBFL's
+   // wbfl package), so import them. Without the package, bridgelink still works, but calls that return
+   // WBFL types fail.
+   try
+   {
+      py::module_::import("wbfl.system");
+      py::module_::import("wbfl.geometry");
+   }
+   catch (py::error_already_set& e)
+   {
+      if (!e.matches(PyExc_ImportError)) throw;
+      py::module_::import("warnings").attr("warn")(
+         "The wbfl package (pyWBFL) wasn't found, so results that are WBFL types (Point2d, SectionValue) aren't available: " + std::string(e.what()));
+   }
 }
 
 // Scripts use WBFL's own Python bindings, the wbfl package from pyWBFL (wbfl.units, wbfl.geometry,

@@ -75,6 +75,20 @@ BridgeLink, because inside BridgeLink it uses BridgeLink's WBFL DLLs: rebuild it
 
 `Macros\TestWBFL.py` checks that it works.
 
+These return WBFL types:
+* `pgsuper.strand_geometry`: strand eccentricity and CG as `wbfl.geometry.Point2d`.
+* `pgsuper.section_properties.stress_points(...)`: a list of `Point2d`.
+* `pgsuper.tendon_geometry`: girder and segment tendon eccentricities as `Point2d`.
+* `pgsuper.product_forces`, `pgsuper.combined_forces` and `pgsuper.limit_state_forces`: shears as
+  `wbfl.system.SectionValue` (the shear just left and just right of the point of interest). Envelopes are
+  `(min, max)` pairs.
+
+Analysis queries take an interval index; `pgsuper.intervals` finds them (`live_load_interval`,
+`prestress_release_interval(segment_key)`, ...). See `Macros\TestAnalysisResults.py`.
+
+BridgeLink and pyWBFL must be the same configuration (both Release or both Debug): pybind11 keeps Debug
+and Release builds apart, so a Release BridgeLink can't use a Debug pyWBFL's `Point2d`.
+
 ## Third-party code
 * `extern/pybind11`: pybind11, git submodule (BSD license).
 * `extern/scintilla`: headers from Scintilla 4.0.2 (see `extern/scintilla/License.txt`).

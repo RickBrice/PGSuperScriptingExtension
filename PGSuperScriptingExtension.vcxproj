@@ -212,6 +212,7 @@
     <ClCompile Include="PyLoadsView.cpp" />
     <ClCompile Include="PyLossParameters.cpp" />
     <ClCompile Include="PyMomentCapacity.cpp" />
+    <ClCompile Include="PyAnalysis.cpp" />
     <ClCompile Include="PyPGSuperTypes.cpp" />
     <ClCompile Include="PyPointOfInterest.cpp" />
     <ClCompile Include="PyPointOfInterestTypes.cpp" />
@@ -271,6 +272,7 @@
     <ClInclude Include="PyLoadsView.h" />
     <ClInclude Include="PyLossParameters.h" />
     <ClInclude Include="PyMomentCapacity.h" />
+    <ClInclude Include="PyAnalysis.h" />
     <ClInclude Include="PyPGSuperTypes.h" />
     <ClInclude Include="PyPointOfInterest.h" />
     <ClInclude Include="PyPointOfInterestTypes.h" />

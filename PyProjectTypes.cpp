@@ -283,5 +283,13 @@ void export_project_types(py::module_& m)
       .def_property_readonly("points_of_interest", &CPyPGSuper::PointOfInterest)
 
       .def_property_readonly("moment_capacity", &CPyPGSuper::MomentCapacity)
+
+      .def_property_readonly("intervals", &CPyPGSuper::Intervals)
+      .def_property_readonly("strand_geometry", &CPyPGSuper::StrandGeometry)
+      .def_property_readonly("section_properties", &CPyPGSuper::SectionProperties)
+      .def_property_readonly("tendon_geometry", &CPyPGSuper::TendonGeometry)
+      .def_property_readonly("product_forces", &CPyPGSuper::ProductForces)
+      .def_property_readonly("combined_forces", &CPyPGSuper::CombinedForces)
+      .def_property_readonly("limit_state_forces", &CPyPGSuper::LimitStateForces)
       ;
 }

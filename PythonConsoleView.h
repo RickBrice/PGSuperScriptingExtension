@@ -22,6 +22,9 @@ protected:
    afx_msg void OnDestroy();
    afx_msg void OnSize(UINT nType, int cx, int cy);
    afx_msg void OnSetFocus(CWnd* pOldWnd);
+   afx_msg void OnEditCut();
+   afx_msg void OnEditCopy();
+   afx_msg void OnEditPaste();
    afx_msg LRESULT OnPythonOutput(WPARAM wParam, LPARAM lParam);
 
 private:
@@ -38,6 +41,7 @@ private:
 
    size_t m_nShown = 0; // CPythonOutput position shown so far
 
+   CEdit* GetFocusedEdit(); // the output or the input, or nullptr
    void RunInput();
    void ShowHistory(int step);
    void UpdatePrompt();

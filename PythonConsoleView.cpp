@@ -25,6 +25,11 @@ BEGIN_MESSAGE_MAP(CPythonConsoleView, CView)
    ON_WM_DESTROY()
    ON_WM_SIZE()
    ON_WM_SETFOCUS()
+   // BridgeLink's accelerators turn Ctrl+X, Ctrl+C and Ctrl+V into these commands, so the edit controls never get the keys.
+   // Undo isn't here: it is for the project, also while the console is active.
+   ON_COMMAND(ID_EDIT_CUT, &CPythonConsoleView::OnEditCut)
+   ON_COMMAND(ID_EDIT_COPY, &CPythonConsoleView::OnEditCopy)
+   ON_COMMAND(ID_EDIT_PASTE, &CPythonConsoleView::OnEditPaste)
    ON_MESSAGE(WM_PYTHON_OUTPUT, &CPythonConsoleView::OnPythonOutput)
 END_MESSAGE_MAP()
 
@@ -136,8 +141,41 @@ void CPythonConsoleView::OnSetFocus(CWnd* pOldWnd)
    }
 }
 
+CEdit* CPythonConsoleView::GetFocusedEdit()
+{
+   const HWND hFocus = ::GetFocus();
+   if (hFocus == nullptr) return nullptr;
+   if (hFocus == m_Output.GetSafeHwnd()) return &m_Output;
+   if (hFocus == m_Input.GetSafeHwnd()) return &m_Input;
+   return nullptr;
+}
+
+void CPythonConsoleView::OnEditCut()
+{
+   if (auto* pEdit = GetFocusedEdit()) pEdit->Cut();
+}
+
+void CPythonConsoleView::OnEditCopy()
+{
+   if (auto* pEdit = GetFocusedEdit()) pEdit->Copy();
+}
+
+void CPythonConsoleView::OnEditPaste()
+{
+   if (auto* pEdit = GetFocusedEdit()) pEdit->Paste();
+}
+
 BOOL CPythonConsoleView::PreTranslateMessage(MSG* pMsg)
 {
+   if (pMsg->message == WM_KEYDOWN && pMsg->wParam == 'A' && ::GetKeyState(VK_CONTROL) < 0 && ::GetKeyState(VK_MENU) >= 0)
+   {
+      if (auto* pEdit = GetFocusedEdit())
+      {
+         pEdit->SetSel(0, -1);
+         return TRUE;
+      }
+   }
+
    if (pMsg->message == WM_KEYDOWN && pMsg->hwnd == m_Input.GetSafeHwnd())
    {
       switch (pMsg->wParam)

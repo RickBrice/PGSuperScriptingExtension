@@ -36,8 +36,8 @@ The build writes `PGSuperScriptingExtension.dll` and `Scripting.Manifest.PGSuper
 PGSuper loads the extension when a project is opened, unless it is disabled. PGSplice doesn't load it yet.
 
 **Keep the extension disabled for regression runs.** Until 2026-12-30, PGSuper stopped responding when the extension was enabled
-and a progress window opened. The first suspect was the floating console window, which is a view now. That this solves
-the problem hasn't been tested yet.
+and a progress window opened. The first suspect was the floating console window, which is a view now. Since then the
+Release build doesn't stop responding any more (tested on 2026-12-30 with a design and a report). The Debug build hasn't been tested yet.
 
 The extension is built against one Python version (3.13 needs `python313.dll`).
 BridgeLink must be able to find that DLL when it loads the extension, so put your Python folder
@@ -71,7 +71,9 @@ Naming follows Python conventions:
 
 Values are in PGSuper's internal (SI) units.
 
-See the `Macros` folder for examples.
+See the `Macros` folder for examples. **Macros > Macros** lists the `.py` files in `%APPDATA%\PGSuper\Scripts`, not the ones in
+this repository, so copy the macros you want to run to that folder. Then close and open the project: the list is
+read when the window opens for the first time.
 
 ### Several changes as one edit
 Every change of the project is an edit: it is checked, and it is a step in the Undo list. `edit` makes one edit of several changes:
